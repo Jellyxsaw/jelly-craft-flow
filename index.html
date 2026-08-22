@@ -5,8 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Craft Flow</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+// 在第一次 paint 之前決定主題，不然切到暗色會先閃一下白底。
+// 沒選過就跟系統走；選過就用記住的那個。
+(function(){
+  var t = null;
+  try { t = localStorage.getItem("cf-theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") {
+    t = matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light";
+  }
+  document.documentElement.dataset.theme = t;
+})();
+</script>
 <style>
 :root{
+  color-scheme:light;
   --bg:#FAFAF8; --panel:#FFF; --line:#DFDDD6; --line-2:#C7C4BA;
   --fg:#1F1E1C; --dim:#6E6B64;
   --step:#F0EEE8; --step-b:#B8B4A9;
@@ -16,7 +29,8 @@
   --bad:#FBEAEA; --bad-b:#D0574A;
   --done:#DFF0EA; --done-b:#1D9E75;
 }
-@media (prefers-color-scheme:dark){:root{
+:root[data-theme="dark"]{
+  color-scheme:dark;
   --bg:#17161A; --panel:#1E1D22; --line:#33323A; --line-2:#4A4954;
   --fg:#E4E2DC; --dim:#98958E;
   --step:#26252B; --step-b:#5A5862;
@@ -25,7 +39,7 @@
   --warn:#33270F; --warn-b:#E0A34A;
   --bad:#341C1C; --bad-b:#E07068;
   --done:#12302A; --done-b:#4FC49E;
-}}
+}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans TC",system-ui,sans-serif;font-size:15px;line-height:1.7}
 a{color:var(--gamble-b)}
@@ -37,6 +51,10 @@ a{color:var(--gamble-b)}
 .bar .fact{font-size:12.5px;color:var(--dim)}
 .bar .fact b{color:var(--fg);font-weight:500}
 .bar .fact.stop b{color:var(--warn-b)}
+.lang{display:flex;border:1px solid var(--line-2);border-radius:6px;overflow:hidden;flex:none}
+.lang button{font:inherit;font-size:13px;line-height:1.4;background:var(--bg);color:var(--dim);border:0;padding:5px 11px;cursor:pointer}
+.lang button+button{border-left:1px solid var(--line-2)}
+.lang button.on{background:var(--gamble);color:var(--fg);font-weight:500}
 
 .stage{padding:26px 22px 10px;overflow-x:auto}
 #chart{min-width:640px}
@@ -63,6 +81,26 @@ a{color:var(--gamble-b)}
 .detail .cost{font-variant-numeric:tabular-nums}
 .detail a.tl{display:inline-block;font-size:13.5px;border:1px solid var(--line-2);border-radius:6px;padding:5px 11px;text-decoration:none;margin:0 6px 6px 0}
 .detail a.tl:hover{border-color:var(--gamble-b)}
+/* 範例圖：有圖的節點，細節區改成左文右圖；點圖放大看 tooltip 小字 */
+.split{display:grid;grid-template-columns:1fr;gap:26px;align-items:start}
+@media (min-width:980px){
+  .detail .inner.wide{max-width:1180px}
+  .split{grid-template-columns:minmax(0,1fr) minmax(340px,430px)}
+}
+.shots h3{font-size:12.5px;font-weight:500;color:var(--dim);letter-spacing:.06em;margin:0 0 8px}
+.shot{margin:0 0 14px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.shot img{display:block;width:100%;height:auto;cursor:zoom-in}
+.shot figcaption{font-size:12.5px;color:var(--dim);padding:7px 11px;border-top:1px solid var(--line)}
+#box{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:24px;z-index:20;cursor:zoom-out}
+#box.on{display:flex}
+#box img{max-width:100%;max-height:100%;border-radius:6px}
+/* 詞墜列：主語言一行，另一個語言墊一行，換客戶端也對得上 */
+.detail .mods{margin:0;padding:0;list-style:none}
+.detail .mods li{border:1px solid var(--line);border-radius:6px;padding:7px 11px;margin:0 0 7px;background:var(--bg)}
+.detail .mods .txt{display:block}
+.detail .mods .alt,.detail .mods .note{display:block;font-size:12.5px;color:var(--dim)}
+.detail .mods .note{margin-top:3px}
+.tbc{color:var(--warn-b);font-size:11.5px;border:1px solid var(--warn-b);border-radius:4px;padding:0 4px;margin-right:5px;vertical-align:1px}
 @media (max-width:640px){.detail dl{grid-template-columns:1fr;gap:2px}.detail dt{margin-top:12px}}
 </style>
 </head>
@@ -70,66 +108,123 @@ a{color:var(--gamble-b)}
 
 <div class="bar">
   <h1 id="title">—</h1>
-  <select id="pick" aria-label="選擇攻略"></select>
+  <select id="pick"></select>
   <span class="spacer"></span>
-  <span class="fact">目標 <b id="f-target">—</b></span>
-  <span class="fact">預算 <b id="f-budget">—</b></span>
-  <span class="fact stop">停損 <b id="f-stop">—</b></span>
+  <span class="fact"><span data-ui="target"></span> <b id="f-target">—</b></span>
+  <span class="fact"><span data-ui="budget"></span> <b id="f-budget">—</b></span>
+  <span class="fact stop"><span data-ui="stop"></span> <b id="f-stop">—</b></span>
+  <div class="lang" id="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">EN</button>
+  </div>
+  <div class="lang" id="theme" role="group" aria-label="Theme">
+    <button type="button" data-theme="light" aria-label="Light">☀</button><button type="button" data-theme="dark" aria-label="Dark">☾</button>
+  </div>
 </div>
 
 <div class="stage"><div id="chart"></div></div>
 <ul class="legend">
-  <li><span class="sw" style="background:var(--step);border-color:var(--step-b)"></span>操作步驟</li>
-  <li><span class="sw" style="background:var(--gamble);border-color:var(--gamble-b)"></span>賭點</li>
-  <li><span class="sw" style="background:var(--good);border-color:var(--good-b)"></span>好結果</li>
-  <li><span class="sw" style="background:var(--warn);border-color:var(--warn-b)"></span>可接受</li>
-  <li><span class="sw" style="background:var(--bad);border-color:var(--bad-b)"></span>難受</li>
-  <li><span class="sw" style="background:var(--done);border-color:var(--done-b)"></span>完成</li>
+  <li><span class="sw" style="background:var(--step);border-color:var(--step-b)"></span><span data-kind="step"></span></li>
+  <li><span class="sw" style="background:var(--gamble);border-color:var(--gamble-b)"></span><span data-kind="gamble"></span></li>
+  <li><span class="sw" style="background:var(--good);border-color:var(--good-b)"></span><span data-kind="good"></span></li>
+  <li><span class="sw" style="background:var(--warn);border-color:var(--warn-b)"></span><span data-kind="warn"></span></li>
+  <li><span class="sw" style="background:var(--bad);border-color:var(--bad-b)"></span><span data-kind="bad"></span></li>
+  <li><span class="sw" style="background:var(--done);border-color:var(--done-b)"></span><span data-kind="done"></span></li>
 </ul>
 
-<div class="detail"><div class="inner" id="detail"><p class="hint">點任一節點看細節</p></div></div>
+<div class="detail"><div class="inner" id="detail"></div></div>
+<div id="box" hidden><img alt=""></div>
 
-<script src="guides/quarterstaff.js"></script>
+<script src="guides/physweapon.js"></script>
 <script type="module">
 import mermaid from "https://esm.sh/mermaid@11/dist/mermaid.esm.min.mjs";
 
 const G = window.GUIDES || [];
 const $ = s => document.querySelector(s);
-let guide = null, byId = {};
 
-function esc(s){ return String(s).replace(/"/g,"&quot;"); }
+const UI = {
+  zh: {
+    htmlLang:"zh-Hant", pick:"選擇攻略",
+    target:"目標", budget:"預算", stop:"停損",
+    hint:"點任一節點看細節", none:"這個節點沒有補充說明。",
+    do:"做什麼", why:"為什麼", mods:"詞墜", cost:"成本", check:"檢查點", links:"連結", shot:"範例圖",
+    kind:{ step:"操作步驟", gamble:"賭點", good:"好結果", warn:"可接受", bad:"難受", done:"完成" }
+  },
+  en: {
+    htmlLang:"en", pick:"Select guide",
+    target:"Target", budget:"Budget", stop:"Stop-loss",
+    hint:"Click any node for details.", none:"No extra notes on this node.",
+    do:"Do", why:"Why", mods:"Mods", cost:"Cost", check:"Checklist", links:"Links", shot:"Example",
+    kind:{ step:"Step", gamble:"Gamble", good:"Good", warn:"Workable", bad:"Painful", done:"Done" }
+  }
+};
+
+let lang = pickLang(), guide = null, byId = {};
+
+function pickLang(){
+  const q = new URLSearchParams(location.search).get("lang");
+  if (UI[q]) return q;
+  try { const s = localStorage.getItem("cf-lang"); if (UI[s]) return s; } catch (e) {}
+  return navigator.language && navigator.language.startsWith("zh") ? "zh" : "en";
+}
+
+// 任何字串欄位都可以寫成 "文字" 或 { zh, en }；缺的那邊退回另一個語言，不會變空白。
+function t(v){
+  if (v == null) return "";
+  if (typeof v === "string") return v;
+  return v[lang] || v.zh || v.en || "";
+}
+function other(v){
+  if (v == null || typeof v === "string") return "";
+  const o = lang === "zh" ? v.en : v.zh;
+  return o && o !== t(v) ? o : "";
+}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+const U = () => UI[lang];
 
 function toMermaid(g){
   const L = ["flowchart TD"];
   g.nodes.forEach(n => {
-    const label = esc(n.label) + (n.sub ? "<br/><span style='font-size:11.5px;opacity:.72'>" + esc(n.sub) + "</span>" : "");
+    const sub = t(n.sub);
+    const label = esc(t(n.label)) + (sub ? "<br/><span style='font-size:11.5px;opacity:.72'>" + esc(sub) + "</span>" : "");
     L.push(n.type === "gamble"
       ? `  ${n.id}{{"${label}"}}`
       : `  ${n.id}["${label}"]`);
   });
   g.nodes.forEach(n => (n.next || []).forEach(e => {
     const to = typeof e === "string" ? e : e.to;
-    const lb = typeof e === "string" ? null : e.label;
+    const lb = typeof e === "string" ? null : t(e.label);
     L.push(lb ? `  ${n.id} -->|"${esc(lb)}"| ${to}` : `  ${n.id} --> ${to}`);
   }));
   const V = k => getComputedStyle(document.documentElement).getPropertyValue("--" + k).trim();
-  ["step","gamble","good","warn","bad","done"].forEach(t => {
-    L.push(`  classDef ${t} fill:${V(t)},stroke:${V(t + "-b")},stroke-width:1.5px,color:${V("fg")},rx:8,ry:8`);
+  ["step","gamble","good","warn","bad","done"].forEach(ty => {
+    L.push(`  classDef ${ty} fill:${V(ty)},stroke:${V(ty + "-b")},stroke-width:1.5px,color:${V("fg")},rx:8,ry:8`);
   });
   const groups = {};
   g.nodes.forEach(n => (groups[n.type] = groups[n.type] || []).push(n.id));
-  Object.entries(groups).forEach(([t, ids]) => L.push(`  class ${ids.join(",")} ${t}`));
+  Object.entries(groups).forEach(([ty, ids]) => L.push(`  class ${ids.join(",")} ${ty}`));
   return L.join("\n");
 }
 
-async function draw(){
-  byId = Object.fromEntries(guide.nodes.map(n => [n.id, n]));
-  $("#title").textContent = guide.title;
-  $("#f-target").textContent = guide.meta.target || "—";
-  $("#f-budget").textContent = guide.meta.budget || "—";
-  $("#f-stop").textContent = guide.meta.stopLoss || "—";
+function paintChrome(){
+  const u = U();
+  document.documentElement.lang = u.htmlLang;
+  document.title = t(guide.title) + " · Craft Flow";
+  $("#pick").setAttribute("aria-label", u.pick);
+  document.querySelectorAll("[data-ui]").forEach(el => el.textContent = u[el.dataset.ui]);
+  document.querySelectorAll("[data-kind]").forEach(el => el.textContent = u.kind[el.dataset.kind]);
+  document.querySelectorAll("#pick option").forEach((o, i) => o.textContent = t(G[i].title));
+  document.querySelectorAll("#lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+  $("#title").textContent = t(guide.title);
+  $("#f-target").textContent = t(guide.meta.target) || "—";
+  $("#f-budget").textContent = t(guide.meta.budget) || "—";
+  $("#f-stop").textContent = t(guide.meta.stopLoss) || "—";
+}
 
-  const dark = matchMedia("(prefers-color-scheme:dark)").matches;
+async function draw(keep){
+  byId = Object.fromEntries(guide.nodes.map(n => [n.id, n]));
+  paintChrome();
+
+  const dark = document.documentElement.dataset.theme === "dark";
   const V = k => getComputedStyle(document.documentElement).getPropertyValue("--" + k).trim();
   mermaid.initialize({
     startOnLoad:false, theme:"base", securityLevel:"loose",
@@ -144,10 +239,13 @@ async function draw(){
     if (!byId[id]) return;
     el.addEventListener("click", () => select(id));
   });
-  showHint();
+  if (keep && byId[keep]) select(keep); else showHint();
 }
 
-function showHint(){ $("#detail").innerHTML = '<p class="hint">點任一節點看細節</p>'; }
+function showHint(){
+  $("#detail").classList.remove("wide");
+  $("#detail").innerHTML = `<p class="hint">${U().hint}</p>`;
+}
 
 // mermaid 11 產生的 id 是 <renderId>-flowchart-<nodeId>-<序號>，
 // 舊版則是 flowchart-<nodeId>-<序號>；兩種都要吃得下。
@@ -156,38 +254,105 @@ function nodeIdOf(el){
   return m ? m[1] : null;
 }
 
+// 詞墜列：主語言一行，另一個語言墊一行，兩種客戶端的實際字串都對得上。
+function modsHtml(mods){
+  return `<ul class="mods">` + mods.map(m => {
+    const tbc = m.tbc ? `<span class="tbc">TBC</span>` : "";
+    const alt = other(m.text);
+    return `<li><span class="txt">${tbc}${esc(t(m.text))}</span>` +
+           (alt ? `<span class="alt">${esc(alt)}</span>` : "") +
+           (m.note ? `<span class="note">${esc(t(m.note))}</span>` : "") + `</li>`;
+  }).join("") + `</ul>`;
+}
+
 function select(id){
   const n = byId[id];
   if (!n) return;
   $("#chart").querySelectorAll(".node").forEach(e => e.classList.remove("sel"));
   const g = [...$("#chart").querySelectorAll(".node")].find(e => nodeIdOf(e) === id);
   if (g) g.classList.add("sel");
-  const d = n.detail || {};
-  const KIND = { step:"操作步驟", gamble:"賭點", good:"好結果", warn:"可接受", bad:"難受", done:"完成" };
+  const d = n.detail || {}, u = U();
   const rows = [];
-  if (d.do)    rows.push(["做什麼", `<p style="margin:0">${d.do}</p>`]);
-  if (d.why)   rows.push(["為什麼", `<p style="margin:0">${d.why}</p>`]);
-  if (d.cost)  rows.push(["成本", `<span class="cost">${d.cost}</span>`]);
-  if (d.check) rows.push(["檢查點", `<ul>${d.check.map(c => `<li>${c}</li>`).join("")}</ul>`]);
-  if (d.links) rows.push(["連結", d.links.map(l => `<a class="tl" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")]);
-  $("#detail").innerHTML =
-    `<h2>${n.label}</h2><p class="kind">${KIND[n.type] || ""}${n.sub ? " · " + n.sub : ""}</p>` +
-    (rows.length ? `<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>` : `<p style="color:var(--dim);margin:0">這個節點沒有補充說明。</p>`);
+  if (d.do)    rows.push([u.do,    `<p style="margin:0">${esc(t(d.do))}</p>`]);
+  if (d.why)   rows.push([u.why,   `<p style="margin:0">${esc(t(d.why))}</p>`]);
+  if (d.mods)  rows.push([u.mods,  modsHtml(d.mods)]);
+  if (d.cost)  rows.push([u.cost,  `<span class="cost">${esc(t(d.cost))}</span>`]);
+  if (d.check) rows.push([u.check, `<ul>${d.check.map(c => `<li>${esc(t(c))}</li>`).join("")}</ul>`]);
+  if (d.links) rows.push([u.links, d.links.map(l => `<a class="tl" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(t(l.label))}</a>`).join("")]);
+  const sub = t(n.sub);
+  const head = `<h2>${esc(t(n.label))}</h2><p class="kind">${u.kind[n.type] || ""}${sub ? " · " + esc(sub) : ""}</p>`;
+  const body = rows.length
+    ? `<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`
+    : `<p style="color:var(--dim);margin:0">${u.none}</p>`;
+  const shots = (n.shots || []).map(s => {
+    const cap = t(s.caption);
+    return `<figure class="shot"><img src="${esc(s.src)}" alt="${esc(cap || t(n.label))}" loading="lazy">` +
+           (cap ? `<figcaption>${esc(cap)}</figcaption>` : "") + `</figure>`;
+  }).join("");
+  const el = $("#detail");
+  el.classList.toggle("wide", !!shots);
+  el.innerHTML = head + (shots
+    ? `<div class="split"><div>${body}</div><div class="shots"><h3>${u.shot}</h3>${shots}</div></div>`
+    : body);
   location.hash = guide.id + ":" + id;
 }
 
+// 遊戲 tooltip 的字很小，點一下開全尺寸
+const box = $("#box");
+$("#detail").addEventListener("click", e => {
+  const img = e.target.closest(".shot img");
+  if (!img) return;
+  box.querySelector("img").src = img.src;
+  box.hidden = false; box.classList.add("on");
+});
+function closeBox(){ box.classList.remove("on"); box.hidden = true; box.querySelector("img").removeAttribute("src"); }
+box.addEventListener("click", closeBox);
+addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) closeBox(); });
+
+function selectedId(){ return (location.hash.slice(1) || "").split(":")[1]; }
+
 const pick = $("#pick");
-G.forEach((g, i) => { const o = document.createElement("option"); o.value = i; o.textContent = g.title; pick.append(o); });
+G.forEach((g, i) => { const o = document.createElement("option"); o.value = i; pick.append(o); });
 pick.hidden = G.length < 2;
 pick.addEventListener("change", async () => { guide = G[pick.value]; await draw(); });
-matchMedia("(prefers-color-scheme:dark)").addEventListener("change", draw);
+
+// 主題。mermaid 把顏色寫死進 SVG，所以換色一定要整張重畫。
+const THEME_KEY = "cf-theme";
+function storedTheme(){ try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; } }
+function paintThemeButtons(){
+  const cur = document.documentElement.dataset.theme;
+  document.querySelectorAll("#theme button").forEach(b => b.classList.toggle("on", b.dataset.theme === cur));
+}
+$("#theme").addEventListener("click", async e => {
+  const b = e.target.closest("button");
+  if (!b || b.dataset.theme === document.documentElement.dataset.theme) return;
+  document.documentElement.dataset.theme = b.dataset.theme;
+  try { localStorage.setItem(THEME_KEY, b.dataset.theme); } catch (err) {}
+  paintThemeButtons();
+  await draw(selectedId());
+});
+// 使用者自己選過之後就不再跟著系統跑
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change", async e => {
+  if (storedTheme()) return;
+  document.documentElement.dataset.theme = e.matches ? "dark" : "light";
+  paintThemeButtons();
+  await draw(selectedId());
+});
+paintThemeButtons();
+
+$("#lang").addEventListener("click", async e => {
+  const b = e.target.closest("button");
+  if (!b || b.dataset.lang === lang) return;
+  lang = b.dataset.lang;
+  try { localStorage.setItem("cf-lang", lang); } catch (err) {}
+  await draw(selectedId());
+});
 
 const [gid, nid] = (location.hash.slice(1) || "").split(":");
 const idx = Math.max(0, G.findIndex(g => g.id === gid));
 pick.value = idx;
 guide = G[idx] || G[0];
-await draw();
-if (nid && byId[nid]) select(nid);
+await draw(nid);
 </script>
 </body>
 </html>
