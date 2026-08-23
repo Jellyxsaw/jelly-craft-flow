@@ -134,6 +134,10 @@ a{color:var(--gamble-b)}
 <div class="detail"><div class="inner" id="detail"></div></div>
 <div id="box" hidden><img alt=""></div>
 
+<!-- GoatCounter：無 cookie，不需要同意橫幅。count.js 預設不會計 localhost，本機開發不會污染統計 -->
+<script id="gc" data-goatcounter="https://rxmoon.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+
 <script src="guides/physweapon.js"></script>
 <script type="module">
 import mermaid from "https://esm.sh/mermaid@11/dist/mermaid.esm.min.mjs";
@@ -295,6 +299,13 @@ function select(id){
     ? `<div class="split"><div>${body}</div><div class="shots"><h3>${u.shot}</h3>${shots}</div></div>`
     : body);
   location.hash = guide.id + ":" + id;
+
+  // 節點瀏覽。標題固定用中文，免得同一個路徑因為讀者語言不同而換名字。
+  const gp = guide.id + "/" + id;
+  if (gp !== lastTracked) {
+    lastTracked = gp;
+    track(gp, typeof n.label === "string" ? n.label : (n.label.zh || n.label.en));
+  }
 }
 
 // 遊戲 tooltip 的字很小，點一下開全尺寸
@@ -310,6 +321,18 @@ box.addEventListener("click", closeBox);
 addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) closeBox(); });
 
 function selectedId(){ return (location.hash.slice(1) || "").split(":")[1]; }
+
+// 統計。hash 換節點不會觸發 GoatCounter 的自動 pageview，所以手動送。
+// count.js 是 async 載入的，早期的呼叫先排隊，載好再一次送出。
+const gcQ = [];
+function gcFlush(){
+  if (!(window.goatcounter && window.goatcounter.count)) return;
+  gcQ.splice(0).forEach(a => window.goatcounter.count(a));
+}
+document.getElementById("gc")?.addEventListener("load", gcFlush);
+function track(path, title){ gcQ.push({ path, title }); gcFlush(); }
+function trackEvent(path){ gcQ.push({ path, title: path, event: true }); gcFlush(); }
+let lastTracked = null;
 
 const pick = $("#pick");
 G.forEach((g, i) => { const o = document.createElement("option"); o.value = i; pick.append(o); });
@@ -345,6 +368,8 @@ $("#lang").addEventListener("click", async e => {
   if (!b || b.dataset.lang === lang) return;
   lang = b.dataset.lang;
   try { localStorage.setItem("cf-lang", lang); } catch (err) {}
+  trackEvent("lang-" + lang);   // 想知道英文版到底有沒有人看
+  lastTracked = null;           // 換語言後重新記一次節點，路徑不變、只是再算一次瀏覽
   await draw(selectedId());
 });
 
