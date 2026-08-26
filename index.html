@@ -271,7 +271,8 @@ function paintChrome(){
 }
 
 // 影片列：上面一顆是這套 build 的介紹，下面一顆是這個部位的製作影片。
-// 還沒錄的（url 空字串）畫成灰色的「準備中」，不要變成點了會壞的連結。
+// 還沒錄的（url 空字串）或還沒公開的（pending: true）畫成灰色的「準備中」，
+// 不要變成點了會壞的連結——影片還沒公開時點進去是「無法播放」，比沒有連結更糟。
 function paintVideos(){
   const col = colOf[guide.id], u = U(), rows = [];
   if (col && col.video) rows.push([col.video, t(col.title), "col-" + col.id]);
@@ -279,7 +280,7 @@ function paintVideos(){
   $("#vids").innerHTML = rows.map(([v, who, key]) => {
     const face = `<span class="yt">▶</span><span class="who">${esc(who)} ·</span>` +
                  `<span>${esc(t(v.label))}</span>`;
-    return v.url
+    return (v.url && !v.pending)
       ? `<a class="vid" href="${esc(v.url)}" target="_blank" rel="noopener" data-vid="${esc(key)}">${face}</a>`
       : `<span class="vid off">${face}<span class="who">· ${esc(u.soon)}</span></span>`;
   }).join("");

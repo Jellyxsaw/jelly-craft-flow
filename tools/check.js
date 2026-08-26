@@ -112,6 +112,8 @@ for (const g of window.GUIDES || []) {
   const v = g.meta && g.meta.video;
   if (v && v.url && !/^https?:\/\//.test(v.url)) err(g.id + " 的影片網址不像網址：" + v.url);
   if (v && !v.url) warn(g.id + " 的製作影片還沒填，畫面上顯示「準備中」");
+  else if (v && v.pending) warn(g.id + " 的製作影片已填但標了 pending，畫面上還是「準備中」" +
+    "——影片公開後把 pending 那一行刪掉就上線：" + v.url);
 }
 
 console.log("");

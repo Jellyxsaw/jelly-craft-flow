@@ -32,8 +32,11 @@ window.GUIDES.push({
       en: "Two money sinks, different in kind: the fracture at 1/4, 8 div expected, 16 at p90, and the fossils at 3 div a pass, about eight passes, 24 div."
     },
     video: {
-      url: "",
-      label: { zh: "製作影片", en: "Craft video" }
+      url: "https://youtu.be/135ZEas9epg",
+      label: { zh: "製作影片", en: "Craft video" },
+      pending: true   // 影片 2026-08-28 才公開；在那之前畫面顯示「準備中」，
+                      // 不要掛成連結——點進去會是「無法播放」，比沒有連結更糟。
+                      // 公開後把這一行刪掉就上線。
     },
     source: { label: "—", url: "" }
   },

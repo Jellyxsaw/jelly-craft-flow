@@ -141,6 +141,14 @@ meta: {
 }
 ```
 
+**影片錄好了但還沒公開**，就把網址填進去、加一行 `pending: true`。網址先存著不會弄丟，
+畫面維持「準備中」——影片還沒公開時掛連結，讀者點進去看到的是「無法播放」，
+那比沒有連結更糟。公開之後把 `pending` 那一行刪掉就上線：
+
+```js
+video: { url: "https://youtu.be/...", label: {...}, pending: true }
+```
+
 影片一律開新分頁，點擊會送一筆 `video-guide-<id>` 或 `video-col-<id>` 事件到 GoatCounter，
 可以看出到底有沒有人從攻略點去看影片。
 
