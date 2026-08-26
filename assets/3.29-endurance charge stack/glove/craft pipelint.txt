@@ -1,0 +1,35 @@
+完整手套製作
+step0:準備素材
+85ilv+ Leviathan Gauntlets 依照各人要求決定追不追 Q20+ 準備至少4雙 (https://www.pathofexile.com/trade/search/Allflame/9zRX02OzTK) 購買連結 
+83ilv+ 神廟底子手 後墜要求乾淨一條詞 or 屬性詞墜(透過轉詞墜來獲得NNN效果 不熟的話就買乾淨一條) (https://www.pathofexile.com/trade/search/Allflame/RJGZGe5GF7) 購買連結
+準備兩雙 這邊可以直接找頂的60爆率 或是去花園轉抗性轉到你滿意為止 (示範影片)
+
+step1:合成
+把準備好的Leviathan 重鑄 然後蛻變 改造到 "只有一條前墜" 然後上 Brinehook's Ducat
+和 神廟底子手 合成
+只要選到Leviathan 必定合成成功 
+
+step2:破裂
+Leviathan 此時應該只有一條乾淨神廟後墜 和若干前墜 這時候 上最低階的Lesser Eldritch Ember 然後用Eldritch Exalted Orb把前墜插滿
+直接破裂 有1/4成功
+
+step2-1:破裂失敗的話 把底子和另一雙Leviathan 進行合成 另一邊 Leviathan 重鑄 然後蛻變 改造到 "只有一條前墜" 然後上 Brinehook's Ducat 和step1一樣
+
+step3:破裂成功 點化石後墜
+這邊使用
+1.hollow fossil (深淵)
+2.serrated fossil (攻擊 出命中)
+3.Corroded Fossil(擋住元素抗性)
+4.(可選擇)sanctifiied fossil (讓命中tier更高)
+
+後墜必定會出一條深淵洞 
+如果沒出命中 or 命中階級你不滿意 可以直接無效 or 點一個greater 藍王溶液 用Eldritch annual
+直到後墜變成 神廟閃電(破裂) + 深淵洞 + 命中(建議T2以上)
+
+step4:
+前墜作血量 點更高階的紅王溶液 然後異能C 用EX的時候可以先block一條+flat armour 機率更大 直到丟出你滿意的血量 
+留一條打轉傷 
+
+step5:
+點紅藍王 紅王必須要有打擊+1
+藍王轉傷依據個人選擇 可以衝突到25%
