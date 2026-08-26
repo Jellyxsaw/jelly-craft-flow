@@ -2,7 +2,7 @@
 //
 // 事實來源：auto-videos/poe/charge stacker endgame warstaff craft guide/
 //   CRAFT-FLOW.md（數字的 source of truth）＋ SCRIPT-v0.1.md（旁白與停損點）
-// 詞墜字串與數值來自該資料夾的實拍 tooltip（assets/physweapon/*.png）。
+// 詞墜字串與數值來自該資料夾的實拍 tooltip（assets/3.29-endurance%20charge%20stack/warstaff/*.png）。
 //
 // 匯率 1 div = 200C。普通 EX 2C／無效石 9C／工藝 1 div／Shaper Ex 100C。
 //
@@ -38,7 +38,7 @@ window.GUIDES.push({
       label: { zh: "選底子", en: "Pick the base" },
       sub: { zh: "Eventuality Rod · implicit 自帶", en: "Eventuality Rod · implicit built in" },
       next: ["prep"],
-      shots: [{ src: "assets/physweapon/target.png", caption: { zh: "成品長這樣，先看清楚再開始", en: "This is the finished item — know the target before you start" } }],
+      shots: [{ src: "assets/3.29-endurance%20charge%20stack/warstaff/target.png", caption: { zh: "成品長這樣，先看清楚再開始", en: "This is the finished item — know the target before you start" } }],
       detail: {
         do: {
           zh: "買一支 Eventuality Rod（Warstaff），確認 implicit 那行寫著「+1 to Maximum Power Charges and Maximum Endurance Charges」。這行是底子自帶的，不需要腐化去賭。ilvl 83 就夠，不用去追 86 或 90。",
@@ -49,7 +49,7 @@ window.GUIDES.push({
           en: "This is the single most important precondition and the easiest thing to get wrong on day one: buy the wrong base and the ninety-odd divines behind it are wasted. The implicit is not something you can add later, and a charge stacker's entire payoff hangs off that line. Confirm it before you spend a single orb."
         },
         mods: [
-          { text: { zh: "+1 to Maximum Power Charges and Maximum Endurance Charges（implicit）", en: "+1 to Maximum Power Charges and Maximum Endurance Charges (implicit)" },
+          { text: { zh: "+1 to Maximum Power Charges and Maximum Endurance Charges (implicit)", en: "+1 to Maximum Power Charges and Maximum Endurance Charges (implicit)" },
             note: { zh: "底子自帶，不需要腐化", en: "Native to the base — no corruption needed" } }
         ],
         cost: { zh: "40–50C 一支（下面的算式用 45C）", en: "40–50C each (45C used in the maths below)" },
@@ -106,7 +106,7 @@ window.GUIDES.push({
       label: { zh: "底子A", en: "Base A" },
       sub: { zh: "1+1 · Flaring + of the Order", en: "1+1 · Flaring + of the Order" },
       next: ["baseB"],
-      shots: [{ src: "assets/physweapon/base-a.png", caption: { zh: "底子A：1 前墜 + 1 後墜，兩條都是 T1", en: "Base A: one prefix, one suffix, both T1" } }],
+      shots: [{ src: "assets/3.29-endurance%20charge%20stack/warstaff/base-a.png", caption: { zh: "底子A：1 前墜 + 1 後墜，兩條都是 T1", en: "Base A: one prefix, one suffix, both T1" } }],
       detail: {
         do: {
           zh: "把一把乾淨物點傷（後墜必須是空的）和那把乾淨 of the Order 後墜丟進合成器。合成前，兩邊之中要有一邊掛著「眾神祝福」。黏出「1 前墜 + 1 後墜」才算過關，沒中就換一把料再來。",
@@ -135,7 +135,7 @@ window.GUIDES.push({
       label: { zh: "底子B", en: "Base B" },
       sub: { zh: "2+1 · 存檔點", en: "2+1 · your save point" },
       next: ["baseC"],
-      shots: [{ src: "assets/physweapon/base-b.png", caption: { zh: "底子B：Flaring + Merciless + of the Order", en: "Base B: Flaring + Merciless + of the Order" } }],
+      shots: [{ src: "assets/3.29-endurance%20charge%20stack/warstaff/base-b.png", caption: { zh: "底子B：Flaring + Merciless + of the Order", en: "Base B: Flaring + Merciless + of the Order" } }],
       detail: {
         do: {
           zh: "底子A ＋ 一把乾淨的單前 Merciless（物理%）或 Dictator's（複合物理%）。一樣是每次合成後墜都要乾淨、有一邊掛眾神祝福。目標成品：兩條物理前墜 ＋ of the Order。",
@@ -165,7 +165,7 @@ window.GUIDES.push({
       label: { zh: "底子C", en: "Base C" },
       sub: { zh: "2+0 · 耗材", en: "2+0 · consumable" },
       next: ["g1"],
-      shots: [{ src: "assets/physweapon/base-c.png", caption: { zh: "底子C：兩條前墜、零後墜，補的是底子B 缺的 Dictator's", en: "Base C: two prefixes, zero suffixes, supplying the Dictator's that Base B lacks" } }],
+      shots: [{ src: "assets/3.29-endurance%20charge%20stack/warstaff/base-c.png", caption: { zh: "底子C：兩條前墜、零後墜，補的是底子B 缺的 Dictator's", en: "Base C: two prefixes, zero suffixes, supplying the Dictator's that Base B lacks" } }],
       detail: {
         do: {
           zh: "先合成出帶「底子B 缺的那條前墜」的兩前墜底子，這時候後墜掉什麼都不用管；接著上工藝 Prefixes Cannot Be Changed，再用洗淨石把後墜清光。成品是乾淨的 2 前墜 + 0 後墜。",
@@ -222,7 +222,7 @@ window.GUIDES.push({
       label: { zh: "底子D 成形", en: "Base D done" },
       sub: { zh: "3 物理前墜 + of the Order", en: "3 phys prefixes + of the Order" },
       next: ["meta"],
-      shots: [{ src: "assets/physweapon/base-d.png", caption: { zh: "底子D：Dictator's + Flaring + Merciless 全部 T1，後墜 of the Order", en: "Base D: Dictator's + Flaring + Merciless, all T1, with of the Order on the suffix" } }],
+      shots: [{ src: "assets/3.29-endurance%20charge%20stack/warstaff/base-d.png", caption: { zh: "底子D：Dictator's + Flaring + Merciless 全部 T1，後墜 of the Order", en: "Base D: Dictator's + Flaring + Merciless, all T1, with of the Order on the suffix" } }],
       detail: {
         do: {
           zh: "三條物理前墜（Dictator's、Flaring、Merciless）＋ of the Order，後墜還空兩格。合成階段到此結束。",
@@ -324,7 +324,7 @@ window.GUIDES.push({
       label: { zh: "中 +1 耐力球", en: "+1 endurance charge" },
       sub: { zh: "of Shaping", en: "of Shaping" },
       next: ["finish"],
-      shots: [{ src: "assets/physweapon/ex-hit.png", caption: { zh: "+1 to Maximum Endurance Charges 落地，這一把成了", en: "+1 to Maximum Endurance Charges lands — that is the item" } }],
+      shots: [{ src: "assets/3.29-endurance%20charge%20stack/warstaff/ex-hit.png", caption: { zh: "+1 to Maximum Endurance Charges 落地，這一把成了", en: "+1 to Maximum Endurance Charges lands — that is the item" } }],
       detail: {
         do: {
           zh: "這把就做好了，直接收尾。",
@@ -348,7 +348,7 @@ window.GUIDES.push({
       label: { zh: "中到廢詞", en: "Junk mod landed" },
       sub: { zh: "六分之五會走到這裡", en: "Five times out of six" },
       next: ["annul"],
-      shots: [{ src: "assets/physweapon/ex-miss.png", caption: { zh: "範例這發丟出 8% increased Movement Speed，就是要清掉的那條", en: "This throw landed 8% increased Movement Speed — that is the mod to remove" } }],
+      shots: [{ src: "assets/3.29-endurance%20charge%20stack/warstaff/ex-miss.png", caption: { zh: "範例這發丟出 8% increased Movement Speed，就是要清掉的那條", en: "This throw landed 8% increased Movement Speed — that is the mod to remove" } }],
       detail: {
         do: {
           zh: "記下要清掉的是哪一條，然後進迴圈。好消息是：武器現在已經有 Shaper 影響了，之後普通 EX 就打得到同一個池子。",
@@ -418,7 +418,7 @@ window.GUIDES.push({
       id: "finish", type: "done",
       label: { zh: "工藝收尾", en: "Finish the craft" },
       sub: { zh: "耐力球增傷 + enchant + 品質", en: "Charge damage + enchant + quality" },
-      shots: [{ src: "assets/physweapon/final.png", caption: { zh: "成品：Q20、三條 T1 物理、of the Order、+1 耐力球、工藝耐力球增傷", en: "Finished: Q20, three T1 physical prefixes, of the Order, +1 charge, crafted charge damage" } }],
+      shots: [{ src: "assets/3.29-endurance%20charge%20stack/warstaff/final.png", caption: { zh: "成品：Q20、三條 T1 物理、of the Order、+1 耐力球、工藝耐力球增傷", en: "Finished: Q20, three T1 physical prefixes, of the Order, +1 charge, crafted charge damage" } }],
       detail: {
         do: {
           zh: "工藝打「6% increased Damage per Endurance Charge」，再上 enchant「8% increased Explicit Physical Modifier magnitudes」，品質打滿 20%，完成。",

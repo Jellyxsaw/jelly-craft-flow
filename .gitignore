@@ -3,3 +3,6 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+
+# 另一個專案的原始截圖素材庫，網站沒有引用
+/screenshots/
