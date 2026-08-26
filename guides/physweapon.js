@@ -29,6 +29,10 @@ window.GUIDES.push({
       zh: "真正的停損在最後那個迴圈：一輪 1.1 div、沒有保底。拿不出 70 div 就停在三前墜武器，它已經比你買得到的都好",
       en: "The real bail-out is the final loop: 1.1 div per cycle, no pity timer. If 70 div is not money you can lose, stop at the three-prefix weapon — it already beats anything you can buy."
     },
+    video: {
+      url: "https://youtu.be/a8tj6rFKbaw",
+      label: { zh: "製作影片", en: "Craft video" }
+    },
     source: { label: "—", url: "" }
   },
 

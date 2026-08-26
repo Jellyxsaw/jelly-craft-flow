@@ -42,10 +42,26 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans TC",system-ui,sans-serif;font-size:15px;line-height:1.7}
+/* 左圖右文。整頁不捲，兩欄各自捲——讀者往下讀細節的時候，流程圖不會跟著跑掉 */
+html,body{height:100%}
+body{display:flex;flex-direction:column;overflow:hidden}
+.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,36vw,560px)}
+.pane{min-width:0;min-height:0;overflow:auto}
 a{color:var(--gamble-b)}
 :focus-visible{outline:2px solid var(--gamble-b);outline-offset:2px}
-.bar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}
+.bar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--panel);flex:none;z-index:5}
 .bar h1{font-size:17px;font-weight:700;margin:0}
+/* 麵包屑：讀者要知道自己在哪一套 build 底下的哪一個部位 */
+.bar h1 .col{font-weight:400;color:var(--dim)}
+.bar h1 .sep{font-weight:400;color:var(--line-2);margin:0 6px}
+/* 影片：外開分頁，放在流程圖上面 */
+.vids{display:flex;gap:8px;flex-wrap:wrap;padding:16px 22px 0}
+.vid{display:inline-flex;align-items:center;gap:7px;font-size:13px;text-decoration:none;
+     color:var(--fg);background:var(--panel);border:1px solid var(--line-2);border-radius:999px;padding:5px 13px}
+.vid:hover{border-color:var(--bad-b)}
+.vid .yt{color:var(--bad-b);font-size:11px}
+.vid .who{color:var(--dim)}
+.vid.off{opacity:.55;pointer-events:none}
 .bar select{font:inherit;font-size:14px;background:var(--bg);color:var(--fg);border:1px solid var(--line-2);border-radius:6px;padding:6px 10px}
 .bar .spacer{flex:1}
 .bar .fact{font-size:12.5px;color:var(--dim)}
@@ -69,8 +85,8 @@ a{color:var(--gamble-b)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;padding:4px 22px 20px;list-style:none;margin:0;font-size:12.5px;color:var(--dim)}
 .legend .sw{display:inline-block;width:11px;height:11px;border-radius:3px;border:1.5px solid;margin-right:6px;vertical-align:-1px}
 
-.detail{border-top:1px solid var(--line);background:var(--panel);padding:22px;min-height:180px}
-.detail .inner{max-width:820px;margin:0 auto}
+.detail{border-left:1px solid var(--line);background:var(--panel);padding:22px;container-type:inline-size}
+.detail .inner{max-width:none;margin:0}
 .detail .hint{color:var(--dim);text-align:center;padding:22px 0}
 .detail h2{font-size:20px;margin:0 0 2px}
 .detail .kind{font-size:12px;color:var(--dim);letter-spacing:.06em;margin:0 0 16px}
@@ -81,12 +97,8 @@ a{color:var(--gamble-b)}
 .detail .cost{font-variant-numeric:tabular-nums}
 .detail a.tl{display:inline-block;font-size:13.5px;border:1px solid var(--line-2);border-radius:6px;padding:5px 11px;text-decoration:none;margin:0 6px 6px 0}
 .detail a.tl:hover{border-color:var(--gamble-b)}
-/* 範例圖：有圖的節點，細節區改成左文右圖；點圖放大看 tooltip 小字 */
-.split{display:grid;grid-template-columns:1fr;gap:26px;align-items:start}
-@media (min-width:980px){
-  .detail .inner.wide{max-width:1180px}
-  .split{grid-template-columns:minmax(0,1fr) minmax(340px,430px)}
-}
+/* 範例圖：右欄本來就窄，文字和圖一律上下排；點圖放大看 tooltip 小字 */
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start}
 .shots h3{font-size:12.5px;font-weight:500;color:var(--dim);letter-spacing:.06em;margin:0 0 8px}
 .shot{margin:0 0 14px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
 .shot img{display:block;width:100%;height:auto;cursor:zoom-in}
@@ -101,7 +113,18 @@ a{color:var(--gamble-b)}
 .detail .mods .alt,.detail .mods .note{display:block;font-size:12.5px;color:var(--dim)}
 .detail .mods .note{margin-top:3px}
 .tbc{color:var(--warn-b);font-size:11.5px;border:1px solid var(--warn-b);border-radius:4px;padding:0 4px;margin-right:5px;vertical-align:1px}
-@media (max-width:640px){.detail dl{grid-template-columns:1fr;gap:2px}.detail dt{margin-top:12px}}
+/* 標籤欄放不下就上下排。看的是右欄自己的寬度，不是視窗寬度 */
+@container (max-width:470px){.detail dl{grid-template-columns:1fr;gap:2px}.detail dt{margin-top:12px}}
+/* 窄螢幕退回上下排版，整頁一起捲 */
+@media (max-width:900px){
+  html,body{height:auto}
+  body{display:block;overflow:auto}
+  .main{display:block}
+  .pane{overflow:visible}
+  .detail{border-left:0;border-top:1px solid var(--line)}
+  .detail dl{grid-template-columns:1fr;gap:2px}
+  .detail dt{margin-top:12px}
+}
 </style>
 </head>
 <body>
@@ -121,29 +144,41 @@ a{color:var(--gamble-b)}
   </div>
 </div>
 
-<div class="stage"><div id="chart"></div></div>
-<ul class="legend">
-  <li><span class="sw" style="background:var(--step);border-color:var(--step-b)"></span><span data-kind="step"></span></li>
-  <li><span class="sw" style="background:var(--gamble);border-color:var(--gamble-b)"></span><span data-kind="gamble"></span></li>
-  <li><span class="sw" style="background:var(--good);border-color:var(--good-b)"></span><span data-kind="good"></span></li>
-  <li><span class="sw" style="background:var(--warn);border-color:var(--warn-b)"></span><span data-kind="warn"></span></li>
-  <li><span class="sw" style="background:var(--bad);border-color:var(--bad-b)"></span><span data-kind="bad"></span></li>
-  <li><span class="sw" style="background:var(--done);border-color:var(--done-b)"></span><span data-kind="done"></span></li>
-</ul>
-
-<div class="detail"><div class="inner" id="detail"></div></div>
+<div class="main">
+  <div class="pane">
+    <div class="vids" id="vids"></div>
+    <div class="stage"><div id="chart"></div></div>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--step);border-color:var(--step-b)"></span><span data-kind="step"></span></li>
+      <li><span class="sw" style="background:var(--gamble);border-color:var(--gamble-b)"></span><span data-kind="gamble"></span></li>
+      <li><span class="sw" style="background:var(--good);border-color:var(--good-b)"></span><span data-kind="good"></span></li>
+      <li><span class="sw" style="background:var(--warn);border-color:var(--warn-b)"></span><span data-kind="warn"></span></li>
+      <li><span class="sw" style="background:var(--bad);border-color:var(--bad-b)"></span><span data-kind="bad"></span></li>
+      <li><span class="sw" style="background:var(--done);border-color:var(--done-b)"></span><span data-kind="done"></span></li>
+    </ul>
+  </div>
+  <div class="pane detail"><div class="inner" id="detail"></div></div>
+</div>
 <div id="box" hidden><img alt=""></div>
 
 <!-- GoatCounter：無 cookie，不需要同意橫幅。count.js 預設不會計 localhost，本機開發不會污染統計 -->
 <script id="gc" data-goatcounter="https://rxmoon.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 
+<script src="collections.js"></script>
 <script src="guides/physweapon.js"></script>
+<script src="guides/glove.js"></script>
 <script type="module">
 import mermaid from "https://esm.sh/mermaid@11/dist/mermaid.esm.min.mjs";
 
 const G = window.GUIDES || [];
+const COL = window.COLLECTIONS || [];
 const $ = s => document.querySelector(s);
+
+// 攻略 id → 它所屬的 build。沒被任何 collection 收錄的攻略照樣能顯示，
+// 只是沒有麵包屑和上層影片，不會壞掉。
+const colOf = {};
+COL.forEach(c => (c.guides || []).forEach(id => { colOf[id] = c; }));
 
 const UI = {
   zh: {
@@ -151,6 +186,7 @@ const UI = {
     target:"目標", budget:"預算", stop:"停損",
     hint:"點任一節點看細節", none:"這個節點沒有補充說明。",
     do:"做什麼", why:"為什麼", mods:"詞墜", cost:"成本", check:"檢查點", links:"連結", shot:"範例圖",
+    soon:"準備中",
     kind:{ step:"操作步驟", gamble:"賭點", good:"好結果", warn:"可接受", bad:"難受", done:"完成" }
   },
   en: {
@@ -158,6 +194,7 @@ const UI = {
     target:"Target", budget:"Budget", stop:"Stop-loss",
     hint:"Click any node for details.", none:"No extra notes on this node.",
     do:"Do", why:"Why", mods:"Mods", cost:"Cost", check:"Checklist", links:"Links", shot:"Example",
+    soon:"coming soon",
     kind:{ step:"Step", gamble:"Gamble", good:"Good", warn:"Workable", bad:"Painful", done:"Done" }
   }
 };
@@ -210,19 +247,48 @@ function toMermaid(g){
 }
 
 function paintChrome(){
-  const u = U();
+  const u = U(), col = colOf[guide.id];
   document.documentElement.lang = u.htmlLang;
-  document.title = t(guide.title) + " · Craft Flow";
+  document.title = [t(guide.title), col && t(col.title), "Craft Flow"].filter(Boolean).join(" · ");
   $("#pick").setAttribute("aria-label", u.pick);
   document.querySelectorAll("[data-ui]").forEach(el => el.textContent = u[el.dataset.ui]);
   document.querySelectorAll("[data-kind]").forEach(el => el.textContent = u.kind[el.dataset.kind]);
-  document.querySelectorAll("#pick option").forEach((o, i) => o.textContent = t(G[i].title));
+  // option 的 value 是它在 G 裡的索引，不能用出現順序推——分組之後順序會不一樣
+  document.querySelectorAll("#pick option").forEach(o => o.textContent = t(G[o.value].title));
+  document.querySelectorAll("#pick optgroup").forEach(o => {
+    const c = COL.find(x => x.id === o.dataset.col);
+    if (c) o.label = t(c.title);
+  });
   document.querySelectorAll("#lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
-  $("#title").textContent = t(guide.title);
+  $("#title").innerHTML =
+    (col ? `<span class="col">${esc(t(col.title))}</span><span class="sep">›</span>` : "") +
+    esc(t(guide.title));
+  paintVideos();
   $("#f-target").textContent = t(guide.meta.target) || "—";
   $("#f-budget").textContent = t(guide.meta.budget) || "—";
   $("#f-stop").textContent = t(guide.meta.stopLoss) || "—";
 }
+
+// 影片列：上面一顆是這套 build 的介紹，下面一顆是這個部位的製作影片。
+// 還沒錄的（url 空字串）畫成灰色的「準備中」，不要變成點了會壞的連結。
+function paintVideos(){
+  const col = colOf[guide.id], u = U(), rows = [];
+  if (col && col.video) rows.push([col.video, t(col.title), "col-" + col.id]);
+  if (guide.meta.video) rows.push([guide.meta.video, t(guide.title), "guide-" + guide.id]);
+  $("#vids").innerHTML = rows.map(([v, who, key]) => {
+    const face = `<span class="yt">▶</span><span class="who">${esc(who)} ·</span>` +
+                 `<span>${esc(t(v.label))}</span>`;
+    return v.url
+      ? `<a class="vid" href="${esc(v.url)}" target="_blank" rel="noopener" data-vid="${esc(key)}">${face}</a>`
+      : `<span class="vid off">${face}<span class="who">· ${esc(u.soon)}</span></span>`;
+  }).join("");
+}
+
+// 想知道影片到底有沒有人點，跟 lang-zh / lang-en 一樣送 event
+$("#vids").addEventListener("click", e => {
+  const a = e.target.closest("a[data-vid]");
+  if (a) trackEvent("video-" + a.dataset.vid);
+});
 
 async function draw(keep){
   byId = Object.fromEntries(guide.nodes.map(n => [n.id, n]));
@@ -243,12 +309,22 @@ async function draw(keep){
     if (!byId[id]) return;
     el.addEventListener("click", () => select(id));
   });
-  if (keep && byId[keep]) select(keep); else showHint();
+  const asked = keep && byId[keep];
+  const start = asked ? keep : landingId();
+  if (start) select(start, { silent: !asked }); else showHint();
 }
 
 function showHint(){
   $("#detail").classList.remove("wide");
   $("#detail").innerHTML = `<p class="hint">${U().hint}</p>`;
+}
+
+// 一進來右邊就給讀者看成品，而不是一句「點任一節點看細節」。
+// 先找 done 節點（那裡掛著成品圖），退而求其次找第一個有範例圖的。
+function landingId(){
+  const g = guide.nodes;
+  const n = g.find(x => x.type === "done") || g.find(x => x.shots && x.shots.length) || g[0];
+  return n && n.id;
 }
 
 // mermaid 11 產生的 id 是 <renderId>-flowchart-<nodeId>-<序號>，
@@ -269,9 +345,13 @@ function modsHtml(mods){
   }).join("") + `</ul>`;
 }
 
-function select(id){
+// opts.silent = 這一次是程式自己選的（落地、換攻略、換主題／語言重畫），
+// 不寫節點 hash 也不記一筆瀏覽——否則每個訪客都會白送一筆「成品」，
+// 報表就看不出讀者實際卡在哪一步了。
+function select(id, opts){
   const n = byId[id];
   if (!n) return;
+  const silent = !!(opts && opts.silent);
   $("#chart").querySelectorAll(".node").forEach(e => e.classList.remove("sel"));
   const g = [...$("#chart").querySelectorAll(".node")].find(e => nodeIdOf(e) === id);
   if (g) g.classList.add("sel");
@@ -295,9 +375,17 @@ function select(id){
   }).join("");
   const el = $("#detail");
   el.classList.toggle("wide", !!shots);
+  // 圖排在文字前面：落地時右欄第一眼就是成品，不用先捲過一整段說明
   el.innerHTML = head + (shots
-    ? `<div class="split"><div>${body}</div><div class="shots"><h3>${u.shot}</h3>${shots}</div></div>`
+    ? `<div class="split"><div class="shots"><h3>${u.shot}</h3>${shots}</div><div>${body}</div></div>`
     : body);
+  el.closest(".pane")?.scrollTo(0, 0);   // 換節點時右欄回到最上面
+
+  if (silent) {
+    // 只留攻略 id，不留節點。用 replaceState 免得落地就先塞一筆歷史記錄。
+    try { history.replaceState(null, "", "#" + guide.id); } catch (e) {}
+    return;
+  }
   location.hash = guide.id + ":" + id;
 
   // 節點瀏覽。標題固定用中文，免得同一個路徑因為讀者語言不同而換名字。
@@ -334,8 +422,23 @@ function track(path, title){ gcQ.push({ path, title }); gcFlush(); }
 function trackEvent(path){ gcQ.push({ path, title: path, event: true }); gcFlush(); }
 let lastTracked = null;
 
+// 選單依 collection 分組，讀者一拉開就看得到「哪一套 build 底下有哪些部位」。
+// option 的 value 一律是它在 G 裡的索引，分組只影響排列，不影響對應。
 const pick = $("#pick");
-G.forEach((g, i) => { const o = document.createElement("option"); o.value = i; pick.append(o); });
+{
+  const used = new Set();
+  const opt = i => { const o = document.createElement("option"); o.value = i; used.add(i); return o; };
+  COL.forEach(c => {
+    const idx = (c.guides || []).map(id => G.findIndex(g => g.id === id)).filter(i => i >= 0);
+    if (!idx.length) return;
+    const og = document.createElement("optgroup");
+    og.dataset.col = c.id;
+    idx.forEach(i => og.append(opt(i)));
+    pick.append(og);
+  });
+  // 沒被任何 collection 收錄的攻略照樣列出來，不要讓它從選單裡消失
+  G.forEach((g, i) => { if (!used.has(i)) pick.append(opt(i)); });
+}
 pick.hidden = G.length < 2;
 pick.addEventListener("change", async () => { guide = G[pick.value]; await draw(); });
 
