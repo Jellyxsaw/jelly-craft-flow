@@ -4,12 +4,21 @@ POE 製作攻略的流程圖站。純前端、無 build step，直接丟 GitHub 
 
 ```
 index.html
+collections.js      ← build 分類：哪些攻略屬於哪一套 build，以及 BD 影片
 guides/
   physweapon.js     ← 一份攻略一個檔
+  glove.js
   _template.js
+tools/
+  check.js          ← 改完跑 node tools/check.js
 assets/
-  physweapon/       ← 一份攻略一個資料夾，放範例截圖
+  3.29-endurance charge stack/    ← 依版本＋build 分資料夾
+    warstaff/                     ← physweapon 的範例截圖
+    glove/screenshots/            ← glove 的範例截圖
 ```
+
+資料夾名字有空白的話，`shots[].src` 要寫成 `%20`（例如
+`assets/3.29-endurance%20charge%20stack/glove/screenshots/step1.png`）。
 
 ## 部署
 
@@ -48,6 +57,9 @@ GoatCounter（無 cookie，不需要同意橫幅），儀表板在 `rxmoon.goatc
 所以 Pages 報表可以直接看出讀者卡在哪一步、英文版有沒有人看。
 
 節點的標題固定送中文，不隨讀者語言變動，否則同一個路徑會在報表裡換名字。
+
+**落地時自動選的那個節點不算一次節點瀏覽。** 一進站右欄就顯示 `done` 節點，如果那也記一筆，
+每個訪客都會白送一筆「成品」，報表就看不出讀者實際卡在哪一步了。要讀者自己點才算。
 
 `count.js` 預設不計 localhost，本機開發不會污染統計。要換成自己的帳號就改
 `<script id="gc" data-goatcounter="...">` 那一行。
@@ -97,8 +109,53 @@ next: [
 `detail.mods` 是給讀者「照著唸、照著比對」用的，所以要寫遊戲裡的完整字串，不要寫簡稱。
 還沒對過 POEDB 的就標 `tbc: true`，畫面上會出現橘色 TBC 標記，之後好回頭補。
 
-`shots` 掛在節點上（不是 `detail` 裡），點到那個節點時右邊會出現範例圖，點圖可以放大看
+`shots` 掛在節點上（不是 `detail` 裡），點到那個節點時右欄會出現範例圖，點圖可以放大看
 tooltip 小字。圖放 `assets/<攻略id>/`，路徑從 repo 根目錄寫起。
+
+**範例圖排在文字前面**，而且讀者一進站看到的就是 `done` 節點的內容——所以成品圖一定要掛在
+`done` 節點上，那是整份攻略的封面。沒有 `done` 節點的話會退而選第一個有 `shots` 的節點。
+
+## 分類與影片
+
+一套 build 底下會有好幾個部位的製作攻略。`collections.js` 就是這層關係：
+
+```js
+window.COLLECTIONS.push({
+  id: "chargestack",
+  title: { zh: "耐力球疊加", en: "Endurance Charge Stacker" },
+  video: { url: "https://youtu.be/...", label: { zh: "BD 介紹", en: "Build overview" } },
+  guides: ["physweapon", "glove"]     // 順序就是選單順序
+});
+```
+
+畫面上會變成三件事：標題列的麵包屑「耐力球疊加 › 完整武器製作」、選單依 build 分組、
+流程圖上方的影片列。讀者因此知道自己在看的是哪一套 build 底下的哪一個部位。
+
+每份攻略自己的製作影片寫在 `guides/<id>.js` 的 `meta.video`，格式跟上面的 `video` 一樣。
+**還沒錄的就把 `url` 留空字串**，畫面會顯示灰色的「準備中」，不會變成點了會壞的連結：
+
+```js
+meta: {
+  video: { url: "", label: { zh: "製作影片", en: "Craft video" } },
+  ...
+}
+```
+
+影片一律開新分頁，點擊會送一筆 `video-guide-<id>` 或 `video-col-<id>` 事件到 GoatCounter，
+可以看出到底有沒有人從攻略點去看影片。
+
+沒被任何分類收錄的攻略照樣會出現在選單最後面，只是沒有麵包屑和 BD 影片。
+
+## 改完先檢查
+
+```
+node tools/check.js
+```
+
+手改 `.js` 最容易踩到引號和逗號，改壞了瀏覽器只會給你白畫面，不會告訴你哪一行。
+這支會先把檔案讀進來（語法錯誤直接指到行號），再檢查幾件用眼睛看不出來的事：
+節點的 `next` 有沒有指到不存在的 id、範例圖路徑存不存在（含空白要寫 `%20`）、
+結尾是不是唯一且為 `done`、有沒有孤島節點、詞墜的中英文會不會變成重複兩行。
 
 ## 節點欄位
 
