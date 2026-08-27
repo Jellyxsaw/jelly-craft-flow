@@ -33,10 +33,7 @@ window.GUIDES.push({
     },
     video: {
       url: "https://youtu.be/135ZEas9epg",
-      label: { zh: "製作影片", en: "Craft video" },
-      pending: true   // 影片 2026-08-28 才公開；在那之前畫面顯示「準備中」，
-                      // 不要掛成連結——點進去會是「無法播放」，比沒有連結更糟。
-                      // 公開後把這一行刪掉就上線。
+      label: { zh: "製作影片", en: "Craft video" }
     },
     source: { label: "—", url: "" }
   },
