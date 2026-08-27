@@ -6,11 +6,10 @@
 // 單價全部來自作者：野獸一次（含黃野獸）約 250C、Shaper Ex 100C、底子 5C、
 // 精隨與無效改造等前置約 3 div。匯率沿用 physweapon 的 1 div = 200C。
 //
-// 成本欄裡的「總計」是用 step4 成功率 21% 反推的期望值，不是實記帳。
-// 反推方式寫在 finish 節點的 detail.why，讀者可以自己重算。
+// 總計 40 div 是作者實際跑完兩次的帳，不是反推的期望值。拆帳寫在 finish 的 detail.why。
+// step3 的 1/3 來自權重：三條目標詞各 800，總權重 7200。step4 的 21% 仍是機率推算。
 //
-// 範例截圖還沒拍，節點暫時沒有 shots；之後補的話丟
-// assets/3.29-endurance charge stack/amulet/ 並在節點加 shots（路徑空白寫 %20）。
+// 範例截圖在 assets/3.29-endurance charge stack/amulet/screenshots/（路徑空白寫 %20）。
 
 window.GUIDES = window.GUIDES || [];
 window.GUIDES.push({
@@ -23,12 +22,12 @@ window.GUIDES.push({
       en: "Taurus Talisman · +1 endurance charge implicit · full six mods, three prefixes and three suffixes"
     },
     budget: {
-      zh: "前置 ≈ 3 div · 野獸 250C／輪 · Shaper Ex 100C／顆 · 底子 5C／個 · 期望總計 ≈ 30 div（用 step4 的 21% 反推）",
-      en: "Prep ≈ 3 div · beasts 250C a round · Shaper Ex 100C each · bases 5C each · expected total ≈ 30 div (derived from the 21% at step 4)"
+      zh: "實跑兩次，step0 到 step4 一次約 40 div：硫磺與 Ducat 6 div · Shaper Ex 那一段抓 20 div · 其餘是底子與改造 · 野獸 250C／輪 · Shaper Ex 100C／顆 · 底子 5C／個",
+      en: "Two full runs logged, about 40 div per pass from step 0 to step 4: 6 div of sulphur and Ducats, 20 div budgeted for the Shaper exalt stage, the rest bases and alterations · beasts 250C a round · Shaper Ex 100C each · bases 5C each"
     },
     stopLoss: {
-      zh: "錢燒在 step3 的 Shaper Ex 和 step4 的重試，不在前置。step4 平均要成功前跑約 4.8 次，每失敗一次就重跑一次 step3，接受不了這個數字就停在 2+3，那條項鍊本身已經能用",
-      en: "The money burns at the Shaper exalts in step 3 and the retries at step 4, not in the prep. Step 4 averages about 4.8 attempts before it lands, and every failure sends you back through step 3. If that is not a number you can absorb, stop at the 2+3 amulet, it is already wearable."
+      zh: "錢燒在 step3 的 Shaper Ex 和 step4 的重試，不在前置。實際跑完一次約 40 div，step4 平均要跑約 4.8 次，每失敗一次就重跑一次 step3。拿不出這筆就停在 2+3，那條項鍊本身已經能用",
+      en: "The money burns at the Shaper exalts in step 3 and the retries at step 4, not in the prep. A full run costs about 40 div, and step 4 averages about 4.8 attempts, each failure sending you back through step 3. If that is not money you can lose, stop at the 2+3 amulet, it is already wearable."
     },
     video: {
       url: "",
@@ -43,6 +42,11 @@ window.GUIDES.push({
       label: { zh: "準備底子", en: "Prepare the bases" },
       sub: { zh: "Taurus Talisman ilvl 85+ · 各兩個", en: "Taurus Talisman ilvl 85+ · two of each" },
       next: ["clean"],
+      shots: [
+        { src: "assets/3.29-endurance%20charge%20stack/amulet/screenshots/step0-allatt.png",
+          caption: { zh: "Taurus Talisman 的 implicit 寫著 +1 to Maximum Endurance Charges，底子自帶。這個已經洗到只剩全能力一條",
+                     en: "The Taurus Talisman implicit reads +1 to Maximum Endurance Charges, native to the base. This one is already rolled down to a single all-attributes suffix" } }
+      ],
       detail: {
         do: {
           zh: "買 Taurus Talisman，ilvl 85 以上。這個魔符自帶 +1 耐力球的 implicit。\n\n接下來決定你要的成品組合，常見的三種：① 全能力 + 智慧 + 精隨爆傷 ② 全能力 + 全抗 + 精隨爆傷 ③ 智慧 + 全抗 + 精隨爆傷。這份示範做的是第一種。\n\n決定之後，每種你要的後墜各準備兩個底子，前墜的 T1 生命準備四個。全部用改造石洗就好。",
@@ -82,6 +86,17 @@ window.GUIDES.push({
       label: { zh: "洗乾淨", en: "Strip them clean" },
       sub: { zh: "一個底子只留一條目標詞", en: "One target mod per base, nothing else" },
       next: ["combine11"],
+      shots: [
+        { src: "assets/3.29-endurance%20charge%20stack/amulet/screenshots/step0-life.png",
+          caption: { zh: "生命底子做在 Cobra Talisman 上，implicit 是 +1 狂怒球。整個物品只有 +120 to maximum Life 一條詞",
+                     en: "The life carrier is built on a Cobra Talisman, implicit +1 frenzy charges. The item carries exactly one mod, +120 to maximum Life" } },
+        { src: "assets/3.29-endurance%20charge%20stack/amulet/screenshots/step0-int.png",
+          caption: { zh: "智慧底子：Taurus Talisman of the Genius，只有 +55 to Intelligence 一條",
+                     en: "Intelligence carrier: Taurus Talisman of the Genius, one mod only, +55 to Intelligence" } },
+        { src: "assets/3.29-endurance%20charge%20stack/amulet/screenshots/step0-crit.png",
+          caption: { zh: "精隨爆傷底子。點完精隨物品是稀有的，無效到只剩 of the Essence 那條 +40% Global Critical Strike Multiplier",
+                     en: "Essence crit multi carrier. The essence leaves the item rare; annul down until only of the Essence remains at +40% global crit multi" } }
+      ],
       detail: {
         do: {
           zh: "每個底子都要洗到「只有一條你要的詞」。改造石洗出來多帶一條的，用 Kishara's Ducat 把要的那條分離出來。\n\n精隨爆傷比較特別，改造石洗不出來。兩個做法：直接點精隨，然後用無效石打到只剩那一條；或是用 Kishara's Ducat 直接分離。",
@@ -107,6 +122,14 @@ window.GUIDES.push({
       label: { zh: "合成 1+1", en: "Combine 1+1" },
       sub: { zh: "各上一個工藝獨佔詞", en: "One exclusive craft on each side" },
       next: ["combine12"],
+      shots: [
+        { src: "assets/3.29-endurance%20charge%20stack/amulet/screenshots/step1-combine.png",
+          caption: { zh: "合成前的兩邊：生命底子掛後墜工藝 of Craft（非傷害異常效果），全能力底子掛前墜工藝 Upgraded（Channelling 法力）。成功率顯示 100%",
+                     en: "The two sides before combining: the life carrier holds the suffix craft of Craft (non-damaging ailment effect), the attributes carrier holds the prefix craft Upgraded (channelling mana). Chance for Success reads 100%" } },
+        { src: "assets/3.29-endurance%20charge%20stack/amulet/screenshots/step1-final.png",
+          caption: { zh: "1+1 結果：前墜 Athlete's +121 生命，後墜 of the Multiverse +34 全能力，工藝跟著留下來",
+                     en: "The 1+1 result: Athlete's +121 life on the prefix side, of the Multiverse +34 all attributes on the suffix, craft carried over" } }
+      ],
       detail: {
         do: {
           zh: "合成之前，兩邊各上一個工藝獨佔詞（Exclusive Modifier）。不確定哪個是獨佔詞的話，就上跟示範一樣的：前墜側上「Channelling Skills have # to Total Mana Cost」，後墜側上「#% increased Effect of Non-Damaging Ailments」。\n\n然後把所有底子黏起來，準備好每種 1+1：全能力 + 生命、智慧 + 生命、爆傷 + 生命，各一組。",
@@ -134,6 +157,14 @@ window.GUIDES.push({
       label: { zh: "合成 1+2", en: "Combine 1+2" },
       sub: { zh: "上眾神之勢 · 準備兩邊底子", en: "Add Brinehook's Ducat · build both halves" },
       next: ["shaper"],
+      shots: [
+        { src: "assets/3.29-endurance%20charge%20stack/amulet/screenshots/step2-combine.png",
+          caption: { zh: "兩邊都掛了眾神之勢才按下去，左邊 of Lunaris、右邊 of Arakaali，是哪一個都可以。成功率一樣 100%",
+                     en: "Both sides carry an Aspect before the combine, of Lunaris on the left and of Arakaali on the right; any Aspect works. Chance for Success again 100%" } },
+        { src: "assets/3.29-endurance%20charge%20stack/amulet/screenshots/step2-final.png",
+          caption: { zh: "一邊 1+2 的結果：生命、智慧、精隨爆傷。這是要拿去丟 Shaper Ex 的其中一邊",
+                     en: "One finished 1+2 half: life, intelligence and essence crit multi. This is one of the two halves that goes into the Shaper exalt step" } }
+      ],
       detail: {
         do: {
           zh: "把剛剛的 1+1 底子都上一個眾神之勢（Brinehook's Ducat），然後合成。\n\n目標是準備好兩邊的 1+2：一邊是「全能力 + 智慧 + 生命」，另一邊是「智慧 + 爆傷 + 生命」。",
@@ -159,10 +190,15 @@ window.GUIDES.push({
     {
       id: "shaper", type: "gamble",
       label: { zh: "丟 Shaper Ex", en: "Slam Shaper exalts" },
-      sub: { zh: "先拓印 · 100C 一顆", en: "Imprint first · 100C each" },
+      sub: { zh: "先拓印 · 約 1/3 中 · 350C 一發", en: "Imprint first · ~1/3 to hit · 350C a throw" },
       next: [
         { to: "sTwo", label: { zh: "兩條項鍊都中了", en: "both amulets hit" } },
         { to: "shaper", label: { zh: "沒中，拓印回去再丟", en: "miss, restore and slam again" } }
+      ],
+      shots: [
+        { src: "assets/3.29-endurance%20charge%20stack/amulet/screenshots/step3.png",
+          caption: { zh: "中了的樣子：前墜多出一條 The Shaper's (Tier: 1)，Gain 13% of Physical Damage as Extra Cold Damage。這時候是 2 前墜 3 後墜",
+                     en: "A hit: a second prefix appears, The Shaper's (Tier: 1), Gain 13% of Physical Damage as Extra Cold Damage. The amulet is now 2 prefixes and 3 suffixes" } }
       ],
       detail: {
         do: {
@@ -170,19 +206,20 @@ window.GUIDES.push({
           en: "First turn the 1+2 halves into 1+3 by adding a Brinehook's Ducat.\n\nBuy Fenumal Plagued Arachnid ten at a time, plus thirty yellow beasts if you do not have them.\n\n**Imprint the amulet before every attempt.** With the imprint safe, slam a Shaper exalt and check for the mods you want: penetration, T1 added physical-as-cold, or T1 added physical-as-lightning. On a miss, restore from the imprint and go again.\n\nRun this until you have two amulets that each hit: one reading life + penetration + attributes + intelligence + Aspect, the other life + added cold + attributes + crit multi + Aspect."
         },
         why: {
-          zh: "沒拓印的話一發沒中就是整條重做，前面的合成一起賠進去。Shaper Ex 才 100C，項鍊比它貴得多。\n\n野獸一輪 250C，比 Shaper Ex 還貴，所以一次買足比較划算。",
-          en: "Without an imprint, one miss means rebuilding the whole amulet and every combine behind it. The exalt is only 100C; the amulet is worth far more.\n\nA beast round is 250C, more than the exalt itself, so buying in bulk is cheaper."
+          zh: "沒拓印的話一發沒中就是整條重做，前面的合成一起賠進去。Shaper Ex 才 100C，項鍊比它貴得多。\n\n三條目標詞的權重各 800，總權重 7200，所以一發約 1/3 會中，平均三發一中。一發是野獸 250C 加 Shaper Ex 100C 共 350C，一條項鍊中一次約 1050C，而你要兩條都中。野獸那 250C 比 Shaper Ex 本身還貴，一次買足比較划算。",
+          en: "Without an imprint, one miss means rebuilding the whole amulet and every combine behind it. The exalt is only 100C; the amulet is worth far more.\n\nThe three target mods carry a weight of 800 each against a total pool of 7200, so a throw hits about one time in three. A throw is 250C of beasts plus a 100C exalt, 350C, which puts one hit at roughly 1050C, and you need both amulets to hit. The beasts cost more than the exalt itself, so buy in bulk."
         },
         mods: [
           { text: { zh: "穿抗（前墜）", en: "Penetration (prefix)" } },
           { text: { zh: "T1 額外物理轉冰（前墜）", en: "T1 adds physical damage as extra cold (prefix)" } },
           { text: { zh: "T1 額外物理轉電（前墜）", en: "T1 adds physical damage as extra lightning (prefix)" } }
         ],
-        cost: { zh: "野獸一輪 250C（含黃野獸）· Shaper Ex 100C 一顆", en: "250C per beast round (yellow beasts included) · 100C per Shaper exalt" },
+        cost: { zh: "一發 350C（野獸 250C 含黃野獸 + Shaper Ex 100C）· 權重 800×3 / 7200 ≈ 1/3，平均三發一中 ≈ 1050C 一條", en: "350C a throw (250C of beasts including yellow, plus a 100C Shaper exalt) · 800×3 out of 7200 weight ≈ 1/3, so about three throws per hit ≈ 1050C an amulet" },
         check: [
           { zh: "每一次操作前都拓印了，這條沒有例外", en: "Imprinted before every single attempt, no exceptions on this one" },
           { zh: "1+2 已經上好眾神之勢變成 1+3", en: "The 1+2 halves are already 1+3 with the Ducat on" },
           { zh: "Fenumal Plagued Arachnid 一次買十支、黃野獸三十隻，不要跑一輪買一輪", en: "Buy Fenumal Plagued Arachnid ten at a time and thirty yellow beasts, do not restock every round" },
+          { zh: "三條目標詞權重各 800、總權重 7200，約 1/3，平均三發一中", en: "The three target mods are 800 weight each out of 7200, about 1/3, roughly three throws per hit" },
           { zh: "兩條項鍊各自丟出目標詞才能進下一步", en: "Both amulets must have hit their target mod before moving on" }
         ]
       }
@@ -193,6 +230,11 @@ window.GUIDES.push({
       label: { zh: "兩邊 2+3 就緒", en: "Both 2+3 halves ready" },
       sub: { zh: "這裡本身已經能用", en: "Wearable as-is" },
       next: ["final"],
+      shots: [
+        { src: "assets/3.29-endurance%20charge%20stack/amulet/screenshots/step4-combine1.png",
+          caption: { zh: "兩邊 2+3 就緒。左邊帶額外電和精隨爆傷，右邊帶額外冰和全能力，兩邊各有一條眾神",
+                     en: "Both 2+3 halves ready. The left carries extra lightning and essence crit multi, the right extra cold and all attributes, each with an Aspect" } }
+      ],
       detail: {
         do: {
           zh: "確認兩條項鍊都是 2 前墜 + 3 後墜，而且詞是你要的組合。到這裡可以收手，這條項鍊本身已經能用。",
@@ -220,6 +262,11 @@ window.GUIDES.push({
         { to: "sTwoLeft", label: { zh: "失敗剩兩條", en: "failed, two mods left" } },
         { to: "sOneLeft", label: { zh: "失敗剩一條", en: "failed, one mod left" } }
       ],
+      shots: [
+        { src: "assets/3.29-endurance%20charge%20stack/amulet/screenshots/step4-combine2.png",
+          caption: { zh: "另一次對撞。介面上的 100% 是合成本身會不會成功，這一節的 21% 講的是六條詞怎麼分配。左邊那條的底子是 Cobra Talisman",
+                     en: "Another collision. The 100% in the panel is whether the combine itself succeeds; the 21% in this node is about how the six mods get distributed. The left base here is a Cobra Talisman" } }
+      ],
       detail: {
         do: {
           zh: "把兩條 2+3 合成。要的結果是三前墜三後墜滿詞。",
@@ -243,6 +290,11 @@ window.GUIDES.push({
       label: { zh: "剩兩條", en: "Two mods left" },
       sub: { zh: "回 step3 或打工藝收尾", en: "Back to step 3, or craft and stop" },
       next: ["final"],
+      shots: [
+        { src: "assets/3.29-endurance%20charge%20stack/amulet/screenshots/step4-fail.png",
+          caption: { zh: "一次失敗的結果：後墜三條全在，前墜只留下生命和額外電兩條",
+                     en: "A failed attempt: all three suffixes came through, but only two prefixes survived, life and extra lightning" } }
+      ],
       detail: {
         do: {
           zh: "兩條路：回 step3 繼續合成，把它養回 2+3；或是打一條工藝直接結束，拿一條堪用的項鍊。",
@@ -287,25 +339,35 @@ window.GUIDES.push({
       id: "finish", type: "done",
       label: { zh: "完成", en: "Finished" },
       sub: { zh: "3 前 3 後 · +1 耐力球", en: "Three prefixes, three suffixes, +1 charge" },
+      shots: [
+        { src: "assets/3.29-endurance%20charge%20stack/amulet/screenshots/all-final.png",
+          caption: { zh: "成品 Agony Collar：屬性催化劑打到 +20% 品質、+1 耐力球、生命 129 是頂、額外冰 15、額外電 14、全能力 35、智慧 53、爆傷 41",
+                     en: "The finished Agony Collar: attribute catalysts to 20% quality, +1 endurance charge, life at a maxed 129, extra cold 15, extra lightning 14, all attributes 35, intelligence 53, crit multi 41" } },
+        { src: "assets/3.29-endurance%20charge%20stack/amulet/screenshots/step4-final.png",
+          caption: { zh: "合成剛出來的樣子，三前三後都在，品質和數值都還沒補",
+                     en: "The moment it landed: three prefixes and three suffixes present, before quality and any polish" } }
+      ],
       detail: {
         do: {
-          zh: "確認成品：implicit 的 +1 耐力球在、三條前墜（生命、穿抗、額外物理冰）、三條後墜（全能力、智慧、精隨爆傷）。",
-          en: "Check the finished amulet: the +1 endurance charge implicit, three prefixes (life, penetration, added physical-as-cold) and three suffixes (all attributes, intelligence, essence crit multi)."
+          zh: "確認成品：implicit 的 +1 耐力球在、三條前墜、三條後墜。示範這條的前墜是生命、額外物理冰、額外物理電，後墜是全能力、智慧、精隨爆傷。第三條前墜是 step3 那三條裡丟到哪一條就是哪一條，穿抗也算數。",
+          en: "Check the finished amulet: the +1 endurance charge implicit, three prefixes and three suffixes. The reference amulet runs life, added physical-as-cold and added physical-as-lightning on the prefix side, with all attributes, intelligence and essence crit multi on the suffixes. The third prefix is whichever of the three step-3 mods you landed; penetration counts too."
         },
         why: {
-          zh: "算一次帳：前置約 3 div。step3 一輪是野獸 250C 加 Shaper Ex 100C，350C ≈ 1.75 div；step4 平均跑 4.8 次，等於 4.8 輪 step3 約 8.4 div。加上底子和一路的改造，期望總計約 30 div。\n\n這是用 21% 反推的，不是實記帳，運氣差可以翻倍。",
-          en: "The arithmetic: prep is about 3 div. One step-3 round is 250C of beasts plus a 100C Shaper exalt, 350C ≈ 1.75 div; step 4 averages 4.8 attempts, so about 4.8 step-3 rounds ≈ 8.4 div. With bases and alterations, expect around 30 div.\n\nThat is derived from the 21%, not a logged run. Bad luck doubles it."
+          zh: "實際跑完兩次，step0 到 step4 一次約 40 div。拆帳：硫磺與 Ducat 6 div，Shaper Ex 那一段抓 20 div，其餘是底子和一路改造的消耗。\n\n那 20 div 抓的是不幸運的情形。理論值是一發 350C、約 1/3 中，兩條項鍊都要中，再加上 step4 每失敗一次就得重跑一輪。",
+          en: "Two full runs logged, about 40 div for one pass from step 0 to step 4. The split: 6 div of sulphur and Ducats, 20 div for the Shaper exalt stage, the rest bases and alterations.\n\nThat 20 div assumes bad luck. On paper a throw is 350C at about 1/3 to hit, both amulets have to hit, and every step-4 failure buys another round."
         },
         mods: [
           { text: { zh: "+1 to Maximum Endurance Charges (implicit)", en: "+1 to Maximum Endurance Charges (implicit)" } },
           { text: { zh: "T1 生命（前墜）", en: "T1 maximum life (prefix)" } },
-          { text: { zh: "穿抗（前墜）", en: "Penetration (prefix)" } },
-          { text: { zh: "T1 額外物理轉冰（前墜）", en: "T1 adds physical damage as extra cold (prefix)" } },
+          { text: { zh: "T1 額外物理轉冰（前墜）", en: "T1 adds physical damage as extra cold (prefix)" },
+            note: { zh: "示範這條的第二條前墜", en: "The second prefix on the reference amulet" } },
+          { text: { zh: "T1 額外物理轉電（前墜）", en: "T1 adds physical damage as extra lightning (prefix)" },
+            note: { zh: "第三條前墜。step3 丟到穿抗的話這一格就是穿抗", en: "The third prefix. If step 3 landed penetration, this slot is penetration instead" } },
           { text: { zh: "全能力（後墜）", en: "All attributes (suffix)" } },
           { text: { zh: "智慧（後墜）", en: "Intelligence (suffix)" } },
           { text: { zh: "精隨爆傷（後墜）", en: "Essence critical strike multiplier (suffix)" } }
         ],
-        cost: { zh: "期望總計約 30 div（前置 3 + step3 ×4.8 輪 ≈ 8.4 + 底子與改造）· 用 21% 反推，不是實記帳", en: "Expected total ≈ 30 div (3 prep + 4.8 step-3 rounds ≈ 8.4 + bases and alterations) · derived from the 21%, not a logged run" },
+        cost: { zh: "一次約 40 div：硫磺與 Ducat 6 + Shaper Ex 階段 20 + 底子與改造 · 跑過兩次的實記，不是反推", en: "About 40 div a run: 6 sulphur and Ducats, 20 for the Shaper exalt stage, the rest bases and alterations · logged across two runs, not derived" },
         check: [
           { zh: "implicit 是 +1 to Maximum Endurance Charges", en: "Implicit reads +1 to Maximum Endurance Charges" },
           { zh: "三前三後滿詞", en: "Six mods: three prefixes, three suffixes" },
