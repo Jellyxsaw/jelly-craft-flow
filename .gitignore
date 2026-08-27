@@ -6,3 +6,6 @@ Thumbs.db
 
 # 另一個專案的原始截圖素材庫，網站沒有引用
 /screenshots/
+
+# Claude Code：個人覆寫與本機狀態，不要進 repo
+.claude/settings.local.json
