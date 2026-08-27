@@ -18,5 +18,5 @@ window.COLLECTIONS.push({
     url: "https://youtu.be/0NfqM1TY-Iw",
     label: { zh: "BD 介紹", en: "Build overview" }
   },
-  guides: ["physweapon", "glove"]
+  guides: ["physweapon", "glove", "amulet"]
 });
