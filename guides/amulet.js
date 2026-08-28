@@ -53,8 +53,8 @@ window.GUIDES.push({
           en: "Buy a Taurus Talisman at ilvl 85 or higher. The talisman carries the +1 maximum endurance charge implicit natively.\n\nThen pick which finished amulet you want. Three common combinations: (1) all attributes + intelligence + essence crit multi, (2) all attributes + all resistances + essence crit multi, (3) intelligence + all resistances + essence crit multi. This guide builds the first.\n\nOnce you have picked, prepare two carrier bases for each suffix you want, plus four carrying T1 life on the prefix side. Alteration orbs are all you need for these."
         },
         why: {
-          zh: "+1 耐力球只有 Taurus Talisman 有，腐化也生不出來，底子沒得選。\n\n備兩個是因為合成會失敗，沒中就換下一個。手上沒料就得停下來重洗。",
-          en: "+1 endurance charge exists only on the Taurus Talisman, and no corrupt will produce it. There is no other base.\n\nTwo of each because combines fail, a miss means reaching for the next one. Run out and you stop to roll more."
+          zh: "+1 耐力球只有 Taurus Talisman 有，腐化也生不出來，底子沒得選。載體也一樣，每一個都要是 Taurus Talisman。\n\n示範這次有兩個載體做在 Cobra Talisman 上，那是失誤，不要照做。Cobra 的 implicit 是 +1 狂怒球，混進去就有可能做出一條沒有 +1 耐力球的成品，而那是整條項鍊唯一的理由。\n\n備兩個是因為合成會失敗，沒中就換下一個。手上沒料就得停下來重洗。",
+          en: "+1 endurance charge exists only on the Taurus Talisman, and no corrupt will produce it. There is no other base, and that applies to the carriers too: every one of them has to be a Taurus Talisman.\n\nTwo carriers in this run were built on Cobra Talismans. That was a mistake, do not copy it. A Cobra rolls +1 frenzy charges instead, and mixing one in can leave you with a finished amulet that has no endurance charge implicit, which is the only reason to build this amulet at all.\n\nTwo of each because combines fail, a miss means reaching for the next one. Run out and you stop to roll more."
         },
         mods: [
           { text: { zh: "+1 to Maximum Endurance Charges (implicit)", en: "+1 to Maximum Endurance Charges (implicit)" },
@@ -72,6 +72,7 @@ window.GUIDES.push({
         check: [
           { zh: "implicit 那行是 +1 to Maximum Endurance Charges", en: "The implicit reads +1 to Maximum Endurance Charges" },
           { zh: "ilvl 85 以上", en: "ilvl 85 or higher" },
+          { zh: "每一個載體都是 Taurus Talisman，不要混到 Cobra Talisman，示範這次就混到了", en: "Every carrier is a Taurus Talisman, no Cobra Talismans mixed in; this run mixed some in by mistake" },
           { zh: "先決定成品組合再開始洗，中途改主意等於重來", en: "Decide the final combination before you start rolling, changing your mind means starting over" }
         ],
         links: [
@@ -88,8 +89,8 @@ window.GUIDES.push({
       next: ["combine11"],
       shots: [
         { src: "assets/3.29-endurance%20charge%20stack/amulet/screenshots/step0-life.png",
-          caption: { zh: "生命底子做在 Cobra Talisman 上，implicit 是 +1 狂怒球。整個物品只有 +120 to maximum Life 一條詞",
-                     en: "The life carrier is built on a Cobra Talisman, implicit +1 frenzy charges. The item carries exactly one mod, +120 to maximum Life" } },
+          caption: { zh: "錯誤示範，不要照做：這個生命載體做在 Cobra Talisman 上，implicit 是 +1 狂怒球而不是 +1 耐力球。載體要用 Taurus Talisman。除了底子選錯，其他是對的，整個物品只有 +120 to maximum Life 一條詞",
+                     en: "What not to do: this life carrier sits on a Cobra Talisman, whose implicit is +1 frenzy charges rather than +1 endurance charges. Carriers have to be Taurus Talismans. The rest of it is right, the item carries exactly one mod, +120 to maximum Life" } },
         { src: "assets/3.29-endurance%20charge%20stack/amulet/screenshots/step0-int.png",
           caption: { zh: "智慧底子：Taurus Talisman of the Genius，只有 +55 to Intelligence 一條",
                      en: "Intelligence carrier: Taurus Talisman of the Genius, one mod only, +55 to Intelligence" } },
@@ -264,8 +265,8 @@ window.GUIDES.push({
       ],
       shots: [
         { src: "assets/3.29-endurance%20charge%20stack/amulet/screenshots/step4-combine2.png",
-          caption: { zh: "另一次對撞。介面上的 100% 是合成本身會不會成功，這一節的 21% 講的是六條詞怎麼分配。左邊那條的底子是 Cobra Talisman",
-                     en: "Another collision. The 100% in the panel is whether the combine itself succeeds; the 21% in this node is about how the six mods get distributed. The left base here is a Cobra Talisman" } }
+          caption: { zh: "另一次對撞。介面上的 100% 是合成本身會不會成功，這一節的 21% 講的是六條詞怎麼分配。左邊那條的底子是 Cobra Talisman，那是前面選錯底子留下來的，不要照做",
+                     en: "Another collision. The 100% in the panel is whether the combine itself succeeds; the 21% in this node is about how the six mods get distributed. The left base here is a Cobra Talisman, carried over from the earlier mistake; do not copy it" } }
       ],
       detail: {
         do: {
