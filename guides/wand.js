@@ -59,7 +59,7 @@ window.GUIDES.push({
       zh: "50 div：底材 10 ＋ 完美熔劑 26 ＋ 其他消耗約 14",
       en: "50 div: base 10 + Perfect Flux 26 + everything else about 14"
     },
-    video: { url: "", label: { zh: "製作影片", en: "Craft video" } },
+    video: { url: "https://youtu.be/qfDjUg7ufMM", label: { zh: "製作影片", en: "Craft video" } },
     materials: [
       { icon: ic("wand"), name: { zh: "冰冷法杖，ilvl 80 以上（平均）", en: "Frigid Wand, ilvl 80+ (average)" }, n: 8 },
       use("trans", 8), use("aug", "8+"), use("vial", 8), use("annul", "?"),
