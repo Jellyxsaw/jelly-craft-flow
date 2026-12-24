@@ -28,6 +28,7 @@
   --warn:#FBEEDA; --warn-b:#BA7517;
   --bad:#FBEAEA; --bad-b:#D0574A;
   --done:#DFF0EA; --done-b:#1D9E75;
+  --gold:#A8760B; --magic:#4B55C4;
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
@@ -39,13 +40,16 @@
   --warn:#33270F; --warn-b:#E0A34A;
   --bad:#341C1C; --bad-b:#E07068;
   --done:#12302A; --done-b:#4FC49E;
+  --gold:#F0B92E; --magic:#9AA2FF;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans TC",system-ui,sans-serif;font-size:15px;line-height:1.7}
 /* 左圖右文。整頁不捲，兩欄各自捲——讀者往下讀細節的時候，流程圖不會跟著跑掉 */
 html,body{height:100%}
 body{display:flex;flex-direction:column;overflow:hidden}
-.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,36vw,560px)}
+.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,31vw,480px)}
+.main.solo{grid-template-columns:minmax(0,1fr)}
+.main.solo .detail{display:none}
 .pane{min-width:0;min-height:0;overflow:auto}
 a{color:var(--gamble-b)}
 :focus-visible{outline:2px solid var(--gamble-b);outline-offset:2px}
@@ -54,8 +58,44 @@ a{color:var(--gamble-b)}
 /* 麵包屑：讀者要知道自己在哪一套 build 底下的哪一個部位 */
 .bar h1 .col{font-weight:400;color:var(--dim)}
 .bar h1 .sep{font-weight:400;color:var(--line-2);margin:0 6px}
-/* 影片：外開分頁，放在流程圖上面 */
-.vids{display:flex;gap:8px;flex-wrap:wrap;padding:16px 22px 0}
+.bar .back{font:inherit;font-size:13.5px;font-weight:500;background:var(--bg);color:var(--fg);border:1px solid var(--line-2);border-radius:6px;padding:5px 12px;cursor:pointer}
+.bar .back:hover{border-color:var(--gamble-b)}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:5px;padding:2px 8px;margin-right:8px;vertical-align:2px}
+.g1{--g:#A5651B;--g-bg:#F6ECDD}.g2{--g:#1F6F9C;--g-bg:#E1EEF5}
+[data-theme="dark"] .g1{--g:#D08A3A;--g-bg:#2B2117}[data-theme="dark"] .g2{--g:#4A9FD0;--g-bg:#15242E}
+.tag{background:var(--g)}
+[data-theme="dark"] .tag{color:#17161A}
+body.at-home .main,body.at-home .back,body.at-home #pick,body.at-home #copy,body.at-home #panel{display:none}
+/* ---- 首頁：左右兩代分開，底下是流派資料夾 ---- */
+.home{flex:1;min-height:0;overflow:auto;padding:34px 26px 60px}
+.home[hidden]{display:none}
+.home .two{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:1240px;margin:0 auto;align-items:start}
+.gen{background:var(--g-bg);border-top:5px solid var(--g);border-radius:12px;padding:22px 24px 26px}
+.gen h2{font-size:34px;line-height:1.15;margin:0;color:var(--g)}
+.gen>p{margin:4px 0 24px;color:var(--dim);font-size:14px}
+.folder+.folder{margin-top:26px}
+.folder summary{list-style:none;cursor:pointer;position:relative;background:var(--panel);border:1px solid var(--line-2);border-radius:0 10px 10px 10px;padding:15px 18px;margin-top:17px;display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center}
+.folder summary::-webkit-details-marker{display:none}
+.folder summary::before{content:"";position:absolute;left:-1px;top:-14px;width:104px;height:14px;background:var(--g);border-radius:7px 12px 0 0}
+.folder summary:hover{border-color:var(--g)}
+.folder summary strong{font-size:19px;line-height:1.35}
+.folder summary small{grid-column:1;font-size:13px;color:var(--dim)}
+.folder summary .chev{grid-row:1/3;grid-column:2;font-size:20px;color:var(--g);transition:transform .18s}
+.folder[open] summary{border-radius:0 10px 0 0}
+.folder[open] summary .chev{transform:rotate(90deg)}
+.files{background:var(--panel);border:1px solid var(--line-2);border-top:0;border-radius:0 0 10px 10px;padding:12px;display:grid;gap:10px}
+.file{display:grid;grid-template-columns:128px 1fr;gap:14px;align-items:center;text-decoration:none;color:var(--fg);border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg);min-height:86px}
+.file:hover{border-color:var(--g)}
+.file img{width:128px;height:100%;min-height:86px;max-height:110px;object-fit:cover;object-position:top;background:#000;display:block}
+.file span{padding:9px 12px 9px 0;min-width:0}
+.file strong{display:block;font-size:15.5px;line-height:1.4}
+.file small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.5;color:var(--dim)}
+.files .vid{justify-self:start}
+@media (max-width:900px){.home{padding:16px 12px 40px}.home .two{grid-template-columns:1fr;gap:16px}.gen{padding:16px 14px 18px}.gen h2{font-size:28px}.gen>p{margin-bottom:18px}.file{grid-template-columns:96px 1fr}.file img{width:96px}}
+
+/* 影片：外開分頁，放在總覽卡裡 */
+.vids{display:flex;gap:8px;flex-wrap:wrap}
+.vids:empty{display:none}
 .vid{display:inline-flex;align-items:center;gap:7px;font-size:13px;text-decoration:none;
      color:var(--fg);background:var(--panel);border:1px solid var(--line-2);border-radius:999px;padding:5px 13px}
 .vid:hover{border-color:var(--bad-b)}
@@ -64,29 +104,93 @@ a{color:var(--gamble-b)}
 .vid.off{opacity:.55;pointer-events:none}
 .bar select{font:inherit;font-size:14px;background:var(--bg);color:var(--fg);border:1px solid var(--line-2);border-radius:6px;padding:6px 10px}
 .bar .spacer{flex:1}
-.bar .fact{font-size:12.5px;color:var(--dim)}
-.bar .fact b{color:var(--fg);font-weight:500}
-.bar .fact.stop b{color:var(--warn-b)}
+.bar .ghost{font:inherit;font-size:13px;background:none;border:0;color:var(--dim);cursor:pointer;padding:5px 4px}
+.bar .ghost:hover{color:var(--fg)}
 .lang{display:flex;border:1px solid var(--line-2);border-radius:6px;overflow:hidden;flex:none}
 .lang button{font:inherit;font-size:13px;line-height:1.4;background:var(--bg);color:var(--dim);border:0;padding:5px 11px;cursor:pointer}
 .lang button+button{border-left:1px solid var(--line-2)}
 .lang button.on{background:var(--gamble);color:var(--fg);font-weight:500}
 
-.stage{padding:26px 22px 10px;overflow-x:auto}
-#chart{min-width:640px}
-#chart svg{max-width:100%;height:auto;display:block;margin:0 auto}
-#chart .node{cursor:pointer}
-#chart .node:hover rect,#chart .node:hover polygon{filter:brightness(.96)}
-#chart .node.sel rect,#chart .node.sel polygon{stroke-width:3px}
-/* mermaid 的邊標籤底色不吃主題變數，暗色下會出現高彩度色塊 */
-#chart .edgeLabel,#chart .edgeLabel p{background:var(--bg)!important;color:var(--fg)!important;fill:var(--fg)!important}
-#chart .edgeLabel rect{fill:var(--bg)!important;opacity:1}
-
-.legend{display:flex;gap:16px;flex-wrap:wrap;padding:4px 22px 20px;list-style:none;margin:0;font-size:12.5px;color:var(--dim)}
-.legend .sw{display:inline-block;width:11px;height:11px;border-radius:3px;border:1.5px solid;margin-right:6px;vertical-align:-1px}
+/* ---- 心智圖 ----
+   畫面分四欄：總覽卡 → 步驟卡 → 這一步做完裝備長怎樣 → 可能的結果。
+   位置全部交給 flex 排，連線等排完再量座標畫上去，所以改字、換語言都不用管座標。 */
+.map{position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;
+     background:radial-gradient(var(--line) 1px,transparent 1px) 0 0/26px 26px var(--bg)}
+.map.drag{cursor:grabbing}
+.world{position:absolute;left:0;top:0;transform-origin:0 0;display:flex;align-items:flex-start;gap:72px;padding:34px 40px 150px;width:max-content}
+.world.ease{transition:transform .32s ease}
+.wires{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.wires path{fill:none;stroke:var(--line-2);stroke-width:2}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.root{width:350px;flex:none;overflow:hidden}
+.root h2{font-size:21px;line-height:1.35;margin:0;padding:16px 18px 4px}
+.root .game{padding:0 18px 12px;margin:0;font-size:12.5px;color:var(--dim)}
+.root .hero{display:block;width:100%;border-block:1px solid var(--line);background:#000;cursor:zoom-in}
+.root .in{padding:14px 18px 18px;display:grid;gap:12px}
+.root h3{font-size:12.5px;font-weight:500;color:var(--dim);margin:0 0 2px}
+.root p{margin:0;font-size:13.5px;line-height:1.6}
+.root .stop p{color:var(--warn-b)}
+.mat{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:5px}
+.mat li{display:grid;grid-template-columns:26px 1fr auto;gap:9px;align-items:center;font-size:13px;line-height:1.35}
+.mat img{width:26px;height:26px;border-radius:4px;display:block}
+.mat b{color:var(--gold);font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0;font-size:11.5px}
+.legend li{border-radius:5px;padding:2px 8px;border:1px solid}
+.k-step{background:var(--step);border-color:var(--step-b)}.k-gamble{background:var(--gamble);border-color:var(--gamble-b)}
+.k-good{background:var(--good);border-color:var(--good-b)}.k-warn{background:var(--warn);border-color:var(--warn-b)}
+.k-bad{background:var(--bad);border-color:var(--bad-b)}.k-done{background:var(--done);border-color:var(--done-b)}
+.rows{display:flex;flex-direction:column;gap:34px}
+.row{display:flex;align-items:center;gap:54px;transition:opacity .2s}
+.map.follow .row{opacity:.22}
+.map.follow .row.cur{opacity:1}
+[data-id],[data-jump]{cursor:pointer}
+.stepc{width:196px;flex:none;padding:12px 14px 14px;text-align:center;position:relative}
+.stepc.k-gamble,.stepc.k-done{border-width:2px}
+.stepc .no{font-size:11.5px;color:var(--dim)}
+.stepc .ics{display:flex;justify-content:center;gap:8px;margin:7px 0 6px}
+.stepc .ics img{height:54px;max-width:54px;border-radius:6px;display:block}
+.stepc .ics img.tall{height:96px}
+.stepc strong{display:block;font-size:16px;line-height:1.35}
+.stepc small{display:block;font-size:12.5px;line-height:1.45;color:var(--dim);margin-top:3px}
+.stepc:hover,.out:hover{filter:brightness(1.04)}
+.sel{outline:3px solid var(--gamble-b);outline-offset:2px}
+.rv{position:absolute;right:-9px;top:-9px;background:var(--warn-b);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px}
+/* 詞綴格：三前三後，跟遊戲裡一樣用位置看還剩幾格 */
+.item{width:300px;flex:none;padding:0 0 9px;overflow:hidden}
+.item .rar{font-size:12px;text-align:center;padding:4px;margin-bottom:7px;border-bottom:1px solid var(--line);font-weight:500}
+.item .rar.magic{color:var(--magic)}.item .rar.rare{color:var(--gold)}
+.slot{font-size:12.5px;line-height:1.4;margin:3px 10px;padding:3px 9px;border-radius:5px;border:1px dashed var(--line);color:var(--dim)}
+.slot.on{border-style:solid;color:var(--fg);background:var(--bg)}
+.slot.new{border-color:var(--good-b);background:var(--good);font-weight:500}
+.slot.lock{border-color:var(--gold)}
+.slot.lock::before{content:"🔒";font-size:10px;margin-right:4px}
+.slot.gone{border-color:var(--bad-b);color:var(--dim);text-decoration:line-through}
+.item hr{border:0;border-top:1px solid var(--line);margin:7px 10px}
+.thumb{width:300px;flex:none;overflow:hidden;padding:0}
+.thumb img{display:block;width:100%;max-height:210px;object-fit:cover;object-position:top;cursor:zoom-in;background:#000}
+.outs{display:flex;flex-direction:column;gap:9px;flex:none}
+.out{width:312px;border-width:1.5px;border-style:solid;border-radius:9px;padding:8px 13px;position:relative}
+.out .if{display:block;font-size:12px;color:var(--dim)}
+.out strong{display:block;font-size:14.5px;line-height:1.4}
+.out small{display:block;font-size:12.5px;line-height:1.45;color:var(--dim)}
+.go{font:inherit;font-size:12.5px;margin:5px 0 1px;padding:2px 9px;border-radius:5px;border:1px solid var(--line-2);background:var(--panel);color:var(--fg);cursor:pointer}
+.go:hover{border-color:var(--gamble-b)}
+.tools{position:absolute;left:0;right:0;bottom:16px;margin:auto;width:max-content;display:flex;gap:4px;align-items:center;max-width:calc(100% - 20px);overflow-x:auto;scrollbar-width:none;padding:6px;z-index:3;cursor:default}
+.tools button{font:inherit;font-size:13px;line-height:1.3;flex:none;background:none;border:0;border-radius:7px;color:var(--fg);padding:7px 10px;cursor:pointer}
+.tools button:hover{background:var(--step)}
+.tools .main-b{background:var(--gold);color:#17161A;font-weight:700}
+.tools .main-b:hover{background:var(--gold);filter:brightness(1.08)}
+.tools .st{min-width:32px;height:32px;padding:3px;font-size:12px;color:var(--dim);display:grid;place-items:center}
+.tools .st img{height:26px;max-width:26px;border-radius:4px}
+.tools .st.cur{background:var(--gamble);outline:1.5px solid var(--gamble-b);outline-offset:-1.5px}
+.tools .cnt{font-size:12.5px;color:var(--gold);font-weight:700;padding:0 8px;flex:none}
+.tools i{width:1px;height:22px;background:var(--line);flex:none}
+@media (prefers-reduced-motion:reduce){.world.ease,.row{transition:none}}
 
 .detail{border-left:1px solid var(--line);background:var(--panel);padding:22px;container-type:inline-size}
 .detail .inner{max-width:none;margin:0}
+.review{border:1px solid var(--warn-b);background:var(--warn);border-radius:8px;padding:9px 13px;margin:0 0 16px;font-size:13.5px}
+.review b{color:var(--warn-b);display:block;font-size:12px}
 .detail .hint{color:var(--dim);text-align:center;padding:22px 0}
 .detail h2{font-size:20px;margin:0 0 2px}
 .detail .kind{font-size:12px;color:var(--dim);letter-spacing:.06em;margin:0 0 16px}
@@ -115,27 +219,26 @@ a{color:var(--gamble-b)}
 .tbc{color:var(--warn-b);font-size:11.5px;border:1px solid var(--warn-b);border-radius:4px;padding:0 4px;margin-right:5px;vertical-align:1px}
 /* 標籤欄放不下就上下排。看的是右欄自己的寬度，不是視窗寬度 */
 @container (max-width:470px){.detail dl{grid-template-columns:1fr;gap:2px}.detail dt{margin-top:12px}}
-/* 窄螢幕退回上下排版，整頁一起捲 */
+/* 窄螢幕：上面是圖，下面是細節，各自捲 */
 @media (max-width:900px){
-  html,body{height:auto}
-  body{display:block;overflow:auto}
-  .main{display:block}
-  .pane{overflow:visible}
-  .detail{border-left:0;border-top:1px solid var(--line)}
-  .detail dl{grid-template-columns:1fr;gap:2px}
-  .detail dt{margin-top:12px}
+  .bar{gap:8px 12px;padding:9px 12px}
+  .bar h1{font-size:15px;width:100%}
+  .bar select{max-width:46vw}
+  .main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 42%}
+  .main.solo{grid-template-rows:minmax(0,1fr)}
+  .detail{border-left:0;border-top:1px solid var(--line);padding:16px}
 }
 </style>
 </head>
 <body>
 
 <div class="bar">
+  <button type="button" class="back" id="back"></button>
   <h1 id="title">—</h1>
   <select id="pick"></select>
   <span class="spacer"></span>
-  <span class="fact"><span data-ui="target"></span> <b id="f-target">—</b></span>
-  <span class="fact"><span data-ui="budget"></span> <b id="f-budget">—</b></span>
-  <span class="fact stop"><span data-ui="stop"></span> <b id="f-stop">—</b></span>
+  <button type="button" class="ghost" id="copy"></button>
+  <button type="button" class="ghost" id="panel" aria-expanded="true"></button>
   <div class="lang" id="lang" role="group" aria-label="Language">
     <button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">EN</button>
   </div>
@@ -144,18 +247,11 @@ a{color:var(--gamble-b)}
   </div>
 </div>
 
+<main class="home" id="home" hidden></main>
 <div class="main">
-  <div class="pane">
-    <div class="vids" id="vids"></div>
-    <div class="stage"><div id="chart"></div></div>
-    <ul class="legend">
-      <li><span class="sw" style="background:var(--step);border-color:var(--step-b)"></span><span data-kind="step"></span></li>
-      <li><span class="sw" style="background:var(--gamble);border-color:var(--gamble-b)"></span><span data-kind="gamble"></span></li>
-      <li><span class="sw" style="background:var(--good);border-color:var(--good-b)"></span><span data-kind="good"></span></li>
-      <li><span class="sw" style="background:var(--warn);border-color:var(--warn-b)"></span><span data-kind="warn"></span></li>
-      <li><span class="sw" style="background:var(--bad);border-color:var(--bad-b)"></span><span data-kind="bad"></span></li>
-      <li><span class="sw" style="background:var(--done);border-color:var(--done-b)"></span><span data-kind="done"></span></li>
-    </ul>
+  <div class="map" id="map">
+    <div class="world" id="world"></div>
+    <div class="tools card" id="tools"></div>
   </div>
   <div class="pane detail"><div class="inner" id="detail"></div></div>
 </div>
@@ -166,12 +262,11 @@ a{color:var(--gamble-b)}
         async src="//gc.zgo.at/count.js"></script>
 
 <script src="collections.js"></script>
+<script src="guides/wand.js"></script>
 <script src="guides/physweapon.js"></script>
 <script src="guides/glove.js"></script>
 <script src="guides/amulet.js"></script>
 <script type="module">
-import mermaid from "https://esm.sh/mermaid@11/dist/mermaid.esm.min.mjs";
-
 const G = window.GUIDES || [];
 const COL = window.COLLECTIONS || [];
 const $ = s => document.querySelector(s);
@@ -187,7 +282,10 @@ const UI = {
     target:"目標", budget:"預算", stop:"停損",
     hint:"點任一節點看細節", none:"這個節點沒有補充說明。",
     do:"做什麼", why:"為什麼", mods:"詞墜", cost:"成本", check:"檢查點", links:"連結", shot:"範例圖",
-    soon:"準備中",
+    back:"← 所有攻略", home1:"流亡黯道 1", home2:"流亡黯道 2", nfile:n => n + " 份攻略", site:"POE 做裝攻略", soon:"準備中", copy:"複製連結", copied:"已複製", panelOff:"收起說明", panelOn:"顯示說明",
+    home:"回開頭", fit:"看全圖", zin:"放大", zout:"縮小", follow:"跟著做", quit:"結束跟著做", prev:"上一步", nxt:"下一步",
+    mat:"材料", then:"接著", again:"再來一次", start:"從這裡開始", review:"待確認", pre:"空前綴", suf:"空後綴",
+    rar:{ normal:"白裝", magic:"藍裝", rare:"黃裝" },
     kind:{ step:"操作步驟", gamble:"賭點", good:"好結果", warn:"可接受", bad:"難受", done:"完成" }
   },
   en: {
@@ -195,12 +293,15 @@ const UI = {
     target:"Target", budget:"Budget", stop:"Stop-loss",
     hint:"Click any node for details.", none:"No extra notes on this node.",
     do:"Do", why:"Why", mods:"Mods", cost:"Cost", check:"Checklist", links:"Links", shot:"Example",
-    soon:"coming soon",
+    back:"← All guides", home1:"Path of Exile 1", home2:"Path of Exile 2", nfile:n => n + (n > 1 ? " guides" : " guide"), site:"POE craft guides", soon:"coming soon", copy:"Copy link", copied:"Copied", panelOff:"Hide notes", panelOn:"Show notes",
+    home:"Start", fit:"Fit all", zin:"Zoom in", zout:"Zoom out", follow:"Follow along", quit:"Stop following", prev:"Back", nxt:"Next",
+    mat:"Materials", then:"Next:", again:"Try again", start:"Start here", review:"To confirm", pre:"Open prefix", suf:"Open suffix",
+    rar:{ normal:"Normal", magic:"Magic", rare:"Rare" },
     kind:{ step:"Step", gamble:"Gamble", good:"Good", warn:"Workable", bad:"Painful", done:"Done" }
   }
 };
 
-let lang = pickLang(), guide = null, byId = {};
+let lang = pickLang(), guide = null, byId = {}, shown = null;
 
 function pickLang(){
   const q = new URLSearchParams(location.search).get("lang");
@@ -223,51 +324,227 @@ function other(v){
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 const U = () => UI[lang];
 
-function toMermaid(g){
-  const L = ["flowchart TD"];
-  g.nodes.forEach(n => {
-    const sub = t(n.sub);
-    const label = esc(t(n.label)) + (sub ? "<br/><span style='font-size:11.5px;opacity:.72'>" + esc(sub) + "</span>" : "");
-    L.push(n.type === "gamble"
-      ? `  ${n.id}{{"${label}"}}`
-      : `  ${n.id}["${label}"]`);
-  });
-  g.nodes.forEach(n => (n.next || []).forEach(e => {
-    const to = typeof e === "string" ? e : e.to;
-    const lb = typeof e === "string" ? null : t(e.label);
-    L.push(lb ? `  ${n.id} -->|"${esc(lb)}"| ${to}` : `  ${n.id} --> ${to}`);
-  }));
-  const V = k => getComputedStyle(document.documentElement).getPropertyValue("--" + k).trim();
-  ["step","gamble","good","warn","bad","done"].forEach(ty => {
-    L.push(`  classDef ${ty} fill:${V(ty)},stroke:${V(ty + "-b")},stroke-width:1.5px,color:${V("fg")},rx:8,ry:8`);
-  });
-  const groups = {};
-  g.nodes.forEach(n => (groups[n.type] = groups[n.type] || []).push(n.id));
-  Object.entries(groups).forEach(([ty, ids]) => L.push(`  class ${ids.join(",")} ${ty}`));
-  return L.join("\n");
+const STATE = { good:1, warn:1, bad:1 };
+const narrow = matchMedia("(max-width:900px)");      // 手機一進來先看圖，點了節點才打開說明
+if (narrow.matches) $(".main").classList.add("solo");
+const edges = n => (n.next || []).map(e => typeof e === "string" ? { to:e } : e);
+const steps = () => guide.nodes.filter(n => !STATE[n.type]);   // 狀態節點不佔一列，畫成前一步的結果卡
+const rowOf = id => { const n = steps().find(x => x.id === id || edges(x).some(e => e.to === id)); return n ? n.id : id; };
+const stepNo = id => steps().findIndex(n => n.id === id);
+
+function iconHtml(n){
+  const list = n.icon ? [{ icon:n.icon, name:n.label, tall:1 }] : (n.use || []).filter(x => x.icon);
+  return list.length ? `<span class="ics">${list.map(x =>
+    `<img src="${esc(x.icon)}" alt="${esc(t(x.name))}" title="${esc(t(x.name))}"${x.tall ? ' class="tall"' : ""}>`).join("")}</span>` : "";
 }
+function slotsHtml(it){
+  const u = U(), one = (a, empty) => (it.rarity === "rare" ? [0,1,2] : [0]).map(i => a && a[i]
+    ? `<div class="slot on ${a[i].s === "out" ? "gone" : a[i].s || ""}">${esc(t(a[i].t))}</div>` : `<div class="slot">${empty}</div>`).join("");
+  return `<div class="card item"><div class="rar ${esc(it.rarity)}">${u.rar[it.rarity] || ""}</div>` +
+         one(it.pre, u.pre) + "<hr>" + one(it.suf, u.suf) + "</div>";
+}
+const goHtml = (id, from) => {
+  const n = byId[id];
+  if (!n) return "";
+  return `<button type="button" class="go" data-jump="${id}">${U().then} ${esc(t(n.label))} →</button>`;
+};
+
+// 一條邊畫成一張結果卡。指到狀態節點：顏色跟著狀態走，卡片上直接寫下一步去哪。
+// 指到一般步驟：只有分岔、或不是走到下一列的時候才畫，不然連到下一列就好，不用多一張卡。
+function outsHtml(n, i, rows){
+  const es = edges(n), u = U();
+  return es.map(e => {
+    const to = byId[e.to];
+    if (!to) return "";
+    if (STATE[to.type]) {
+      return `<div class="out k-${to.type}" role="button" tabindex="0" data-id="${to.id}">` +
+        (to.review ? `<span class="rv">${u.review}</span>` : "") +
+        (e.label ? `<span class="if">${esc(t(e.label))}</span>` : "") +
+        `<strong>${esc(t(to.label))}</strong>` + (to.sub ? `<small>${esc(t(to.sub))}</small>` : "") +
+        edges(to).map(x => goHtml(x.to)).join(" ") + "</div>";
+    }
+    if (es.length === 1 && rows[i + 1] && rows[i + 1].id === e.to) return "";
+    const ty = e.type ? e.type : to.id === n.id ? "step" : to.type === "done" ? "done" : stepNo(to.id) < i ? "warn" : "good";
+    return `<div class="out k-${ty}">` + (e.label ? `<strong>${esc(t(e.label))}</strong>` : "") +
+      (to.id === n.id ? `<small>${u.again}</small>` : goHtml(e.to)) + "</div>";
+  }).join("");
+}
+
+function worldHtml(){
+  const u = U(), m = guide.meta, rows = steps();
+  const cover = (guide.nodes.find(n => n.type === "done" && n.shots && n.shots.length) || {}).shots;
+  const fact = (k, v, c) => t(v) && t(v) !== "—" ? `<div class="${c || ""}"><h3>${u[k]}</h3><p>${esc(t(v))}</p></div>` : "";
+  const root = `<section class="card root" id="root"><h2>${esc(t(guide.title))}</h2><p class="game">${esc(m.game || "")}</p>` +
+    (cover ? `<img class="hero" src="${esc(cover[0].src)}" alt="${esc(t(cover[0].caption))}">` : "") +
+    `<div class="in"><div class="vids" id="vids"></div>` +
+    fact("target", m.target) +
+    (m.materials ? `<div><h3>${u.mat}</h3><ul class="mat">${m.materials.map(x =>
+      `<li>${x.icon ? `<img src="${esc(x.icon)}" alt="">` : "<i></i>"}<span>${esc(t(x.name))}</span><b>×${x.n || 1}</b></li>`).join("")}</ul></div>` : "") +
+    fact("budget", m.budget) + fact("stop", m.stopLoss, "stop") +
+    `<ul class="legend">${Object.keys(u.kind).map(k => `<li class="k-${k}">${u.kind[k]}</li>`).join("")}</ul></div></section>`;
+  return `<svg class="wires" aria-hidden="true"></svg>` + root + `<div class="rows">` + rows.map((n, i) => {
+    const s = n.shots && n.shots[n.shots.length - 1];
+    const mid = n.item ? slotsHtml(n.item)
+      : s ? `<div class="card thumb"><img src="${esc(s.src)}" alt="${esc(t(s.caption) || t(n.label))}" loading="lazy"></div>` : "";
+    const outs = outsHtml(n, i, rows);
+    return `<div class="row" data-row="${n.id}"><div class="card stepc k-${n.type}" role="button" tabindex="0" data-id="${n.id}">` +
+      (n.review ? `<span class="rv">${u.review}</span>` : "") +
+      `<span class="no">${i + 1} / ${rows.length}${n.type === "gamble" ? " · " + u.kind.gamble : ""}</span>` + iconHtml(n) +
+      `<strong>${esc(t(n.label))}</strong>` + (n.sub ? `<small>${esc(t(n.sub))}</small>` : "") + `</div>` +
+      mid + (outs ? `<div class="outs">${outs}</div>` : "") + `</div>`;
+  }).join("") + `</div>`;
+}
+
+// 連線：總覽卡拉一條直的主線，每一步從主線岔出去，列裡面再左到右接起來
+function wire(){
+  const w = $("#world"), svg = w.querySelector(".wires"), P = [];
+  const at = el => { let x = 0, y = 0, e = el; while (e && e !== w) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+    return { l:x, r:x + el.offsetWidth, m:y + el.offsetHeight / 2, t:y }; };
+  const elbow = (x1, y1, x2, y2, mx) => {
+    const r = Math.min(9, Math.abs(y2 - y1) / 2), d = Math.sign(y2 - y1);
+    return Math.abs(y2 - y1) < 1 ? `M${x1} ${y1}H${x2}` : `M${x1} ${y1}H${mx - r}Q${mx} ${y1} ${mx} ${y1 + r * d}V${y2 - r * d}Q${mx} ${y2} ${mx + r} ${y2}H${x2}`;
+  };
+  const root = at($("#root")), y0 = root.t + 34;
+  w.querySelectorAll(".row").forEach(row => {
+    const c = [...row.children], a = at(c[0]);
+    P.push(elbow(root.r, y0, a.l, a.m, root.r + 36));
+    for (let i = 1; i < c.length; i++) {
+      const p = at(c[i - 1]);
+      if (c[i].classList.contains("outs")) [...c[i].children].forEach(o => { const q = at(o); P.push(elbow(p.r, p.m, q.l, q.m, p.r + 27)); });
+      else P.push(elbow(p.r, p.m, at(c[i]).l, at(c[i]).m, p.r + 27));
+    }
+  });
+  svg.setAttribute("width", w.offsetWidth); svg.setAttribute("height", w.offsetHeight);
+  svg.innerHTML = P.map(d => `<path d="${d}"/>`).join("");
+}
+
+// ---- 拖曳、縮放 ----
+const map = $("#map"), world = $("#world"), view = { x:0, y:0, k:1 };
+function apply(ease){
+  world.classList.toggle("ease", !!ease);
+  world.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.k})`;
+}
+function zoomAt(k, px, py, ease){
+  k = Math.max(.15, Math.min(2, k));
+  view.x = px - (px - view.x) * k / view.k; view.y = py - (py - view.y) * k / view.k; view.k = k; apply(ease);
+}
+const zoomMid = f => zoomAt(view.k * f, map.clientWidth / 2, map.clientHeight / 2, true);
+function fitAll(){
+  const k = Math.min(1, map.clientWidth / world.offsetWidth, map.clientHeight / (world.offsetHeight - 60));
+  view.k = Math.max(.15, k); view.x = (map.clientWidth - world.offsetWidth * view.k) / 2; view.y = 0; apply(true);
+}
+// 開場不要整張縮到看不見：寬度放得下就好，從左上角開始讀
+function home(ease){
+  view.k = map.clientWidth < 700 ? .8 : Math.max(.62, Math.min(1, map.clientWidth / Math.min(world.offsetWidth, 1080)));
+  view.x = map.clientWidth < 700 ? -18 : 0; view.y = 0; apply(ease);
+}
+function focusRow(id, ease){
+  const row = world.querySelector(`[data-row="${id}"]`);
+  if (!row) return;
+  const k = Math.max(map.clientWidth < 700 ? .8 : .7, Math.min(1, (map.clientWidth - 60) / row.offsetWidth));
+  let x = 0, y = 0, e = row; while (e && e !== world) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+  const w = row.offsetWidth * k;
+  view.k = k; view.x = (w < map.clientWidth - 40 ? (map.clientWidth - w) / 2 : 20) - x * k;
+  view.y = (map.clientHeight - 60) / 2 - (y + row.offsetHeight / 2) * k; apply(ease);
+}
+const ptr = new Map(); let moved = 0, pinch = 0;
+map.addEventListener("pointerdown", e => {
+  if (e.target.closest(".tools") || e.button) return;
+  ptr.set(e.pointerId, [e.clientX, e.clientY]); if (ptr.size === 1) moved = 0; pinch = 0;
+});
+addEventListener("pointermove", e => {
+  const p = ptr.get(e.pointerId);
+  if (!p) return;
+  const dx = e.clientX - p[0], dy = e.clientY - p[1];
+  ptr.set(e.pointerId, [e.clientX, e.clientY]);
+  moved += Math.abs(dx) + Math.abs(dy);
+  if (ptr.size === 2) {
+    const [a, b] = [...ptr.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), r = map.getBoundingClientRect();
+    if (pinch) zoomAt(view.k * d / pinch, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top);
+    pinch = d;
+  } else if (moved > 5) { map.classList.add("drag"); view.x += dx; view.y += dy; apply(); }
+});
+const lift = e => { ptr.delete(e.pointerId); pinch = 0; if (!ptr.size) map.classList.remove("drag"); };
+addEventListener("pointerup", lift); addEventListener("pointercancel", lift);
+// 滾輪上下捲、Ctrl＋滾輪（觸控板捏合）縮放
+map.addEventListener("wheel", e => {
+  if (e.target.closest(".tools")) return;
+  e.preventDefault();
+  const r = map.getBoundingClientRect();
+  if (e.ctrlKey || e.metaKey) zoomAt(view.k * Math.exp(-e.deltaY * .0022), e.clientX - r.left, e.clientY - r.top);
+  else { view.x -= e.shiftKey ? e.deltaY : e.deltaX; view.y -= e.shiftKey ? 0 : e.deltaY; apply(); }
+}, { passive:false });
+world.addEventListener("click", e => {
+  if (moved > 5) return;                       // 剛剛是在拖畫面，不是點
+  const img = e.target.closest(".hero,.thumb img");
+  if (img) return openBox(img.src);
+  const j = e.target.closest("[data-jump]"), c = e.target.closest("[data-id]");
+  if (j) go(j.dataset.jump); else if (c) select(c.dataset.id);
+});
+world.addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-id]")) { e.preventDefault(); select(e.target.dataset.id); }
+});
+world.addEventListener("dragstart", e => e.preventDefault());
+
+// ---- 跟著做 ----
+let following = false, cur = 0, trail = [];
+function go(id){
+  const i = stepNo(id);
+  if (i < 0) return select(id);
+  if (following && i !== cur) trail.push(cur);
+  cur = i; select(id); focusRow(id, true); paintTools();
+}
+function setFollow(on){
+  following = on; map.classList.toggle("follow", on); trail = [];
+  if (on) { cur = 0; select(steps()[0].id); focusRow(steps()[0].id, true); trackEvent("follow-" + guide.id); }
+  paintTools();
+}
+function paintTools(){
+  const u = U(), S = steps(), b = (a, x, c) => `<button type="button" data-act="${a}"${c ? ` class="${c}"` : ""}>${x}</button>`;
+  $("#tools").innerHTML = (following
+      ? `<span class="cnt">${cur + 1} / ${S.length}</span>` + b("prev", u.prev) + b("next", u.nxt) + b("follow", u.quit)
+      : b("home", u.home) + b("fit", u.fit) + `<button type="button" data-act="out" aria-label="${u.zout}">−</button><button type="button" data-act="in" aria-label="${u.zin}">＋</button>` + b("follow", u.follow, "main-b")) +
+    "<i></i>" + S.map((n, i) => {
+      const im = n.icon || ((n.use || []).filter(x => x.icon).pop() || {}).icon;
+      return `<button type="button" class="st${i === cur ? " cur" : ""}" data-step="${n.id}" title="${esc((i + 1) + ". " + t(n.label))}" aria-label="${esc((i + 1) + ". " + t(n.label))}">${im ? `<img src="${esc(im)}" alt="">` : i + 1}</button>`;
+    }).join("");
+  world.querySelectorAll(".row").forEach((r, i) => r.classList.toggle("cur", i === cur));
+  const c = $("#tools .st.cur"), tb = $("#tools");
+  if (c) tb.scrollLeft = cur ? c.offsetLeft - tb.clientWidth / 2 : 0;
+}
+$("#tools").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.step) return go(b.dataset.step);
+  const S = steps();
+  ({ home:() => home(true), fit:fitAll, in:() => zoomMid(1.25), out:() => zoomMid(.8), follow:() => setFollow(!following),
+     next:() => cur < S.length - 1 && go(S[cur + 1].id),
+     prev:() => { const p = trail.length ? trail.pop() : cur - 1; if (p < 0) return; const k = trail.slice(); go(S[p].id); trail = k; } })[b.dataset.act]();
+});
+addEventListener("keydown", e => {
+  if (!following || e.target.matches("select,input")) return;
+  if (e.key === "ArrowRight" || e.key === "ArrowDown") $('#tools [data-act="next"]').click();
+  else if (e.key === "ArrowLeft" || e.key === "ArrowUp") $('#tools [data-act="prev"]').click();
+  else if (e.key === "Escape" && box.hidden) setFollow(false);
+});
+new ResizeObserver(() => { if (following && guide) focusRow(steps()[cur].id); }).observe(map);
 
 function paintChrome(){
   const u = U(), col = colOf[guide.id];
   document.documentElement.lang = u.htmlLang;
   document.title = [t(guide.title), col && t(col.title), "Craft Flow"].filter(Boolean).join(" · ");
   $("#pick").setAttribute("aria-label", u.pick);
-  document.querySelectorAll("[data-ui]").forEach(el => el.textContent = u[el.dataset.ui]);
-  document.querySelectorAll("[data-kind]").forEach(el => el.textContent = u.kind[el.dataset.kind]);
-  // option 的 value 是它在 G 裡的索引，不能用出現順序推——分組之後順序會不一樣
-  document.querySelectorAll("#pick option").forEach(o => o.textContent = t(G[o.value].title));
-  document.querySelectorAll("#pick optgroup").forEach(o => {
-    const c = COL.find(x => x.id === o.dataset.col);
-    if (c) o.label = t(c.title);
-  });
+  $("#copy").textContent = u.copy;
+  paintPanel();
+  // 選單只列同一個流派的其他部位，要換流派就回首頁
+  const mates = (col ? col.guides : [guide.id]).map(id => G.find(g => g.id === id)).filter(Boolean);
+  pick.hidden = mates.length < 2;
+  pick.innerHTML = mates.map(g => `<option value="${esc(g.id)}"${g === guide ? " selected" : ""}>${esc(t(g.title))}</option>`).join("");
   document.querySelectorAll("#lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
-  $("#title").innerHTML =
+  $("#back").textContent = u.back;
+  $("#title").innerHTML = `<span class="tag g${poeOf(guide)}">POE ${poeOf(guide)}</span>` +
     (col ? `<span class="col">${esc(t(col.title))}</span><span class="sep">›</span>` : "") +
     esc(t(guide.title));
-  paintVideos();
-  $("#f-target").textContent = t(guide.meta.target) || "—";
-  $("#f-budget").textContent = t(guide.meta.budget) || "—";
-  $("#f-stop").textContent = t(guide.meta.stopLoss) || "—";
 }
 
 // 影片列：上面一顆是這套 build 的介紹，下面一顆是這個部位的製作影片。
@@ -287,33 +564,27 @@ function paintVideos(){
 }
 
 // 想知道影片到底有沒有人點，跟 lang-zh / lang-en 一樣送 event
-$("#vids").addEventListener("click", e => {
+world.addEventListener("click", e => {
   const a = e.target.closest("a[data-vid]");
   if (a) trackEvent("video-" + a.dataset.vid);
 });
 
-async function draw(keep){
+function draw(keep, stay){
   byId = Object.fromEntries(guide.nodes.map(n => [n.id, n]));
   paintChrome();
-
-  const dark = document.documentElement.dataset.theme === "dark";
-  const V = k => getComputedStyle(document.documentElement).getPropertyValue("--" + k).trim();
-  mermaid.initialize({
-    startOnLoad:false, theme:"base", securityLevel:"loose",
-    flowchart:{ htmlLabels:true, curve:"basis", nodeSpacing:44, rankSpacing:52, padding:12 },
-    fontFamily:'"Noto Sans TC", sans-serif',
-    themeVariables:{ darkMode:dark, fontSize:"14px", lineColor:V("line-2"), textColor:V("fg") }
-  });
-  const { svg } = await mermaid.render("g" + Date.now(), toMermaid(guide));
-  $("#chart").innerHTML = svg;
-  $("#chart").querySelectorAll(".node").forEach(el => {
-    const id = nodeIdOf(el);
-    if (!byId[id]) return;
-    el.addEventListener("click", () => select(id));
-  });
+  world.innerHTML = worldHtml();
+  paintVideos();
+  wire();
   const asked = keep && byId[keep];
   const start = asked ? keep : landingId();
+  const S = steps(), i = S.findIndex(n => n.id === keep || edges(n).some(e => e.to === keep));
+  cur = asked && i >= 0 ? i : 0;
   if (start) select(start, { silent: !asked }); else showHint();
+  paintTools();
+  if (!stay) { if (asked && i >= 0) focusRow(S[i].id); else home(); }
+  // 圖片和字型載完高度會變，線要重拉
+  world.querySelectorAll("img").forEach(m => m.complete || m.addEventListener("load", wire, { once:true }));
+  if (document.fonts) document.fonts.ready.then(wire);
 }
 
 function showHint(){
@@ -329,13 +600,6 @@ function landingId(){
   return n && n.id;
 }
 
-// mermaid 11 產生的 id 是 <renderId>-flowchart-<nodeId>-<序號>，
-// 舊版則是 flowchart-<nodeId>-<序號>；兩種都要吃得下。
-function nodeIdOf(el){
-  const m = el.id.match(/flowchart-(.+)-\d+$/);
-  return m ? m[1] : null;
-}
-
 // 詞墜列：主語言一行，另一個語言墊一行，兩種客戶端的實際字串都對得上。
 function modsHtml(mods){
   return `<ul class="mods">` + mods.map(m => {
@@ -347,16 +611,15 @@ function modsHtml(mods){
   }).join("") + `</ul>`;
 }
 
-// opts.silent = 這一次是程式自己選的（落地、換攻略、換主題／語言重畫），
+// opts.silent = 這一次是程式自己選的（落地、換攻略、換語言重畫），
 // 不寫節點 hash 也不記一筆瀏覽——否則每個訪客都會白送一筆「成品」，
 // 報表就看不出讀者實際卡在哪一步了。
 function select(id, opts){
   const n = byId[id];
   if (!n) return;
   const silent = !!(opts && opts.silent);
-  $("#chart").querySelectorAll(".node").forEach(e => e.classList.remove("sel"));
-  const g = [...$("#chart").querySelectorAll(".node")].find(e => nodeIdOf(e) === id);
-  if (g) g.classList.add("sel");
+  shown = id;
+  world.querySelectorAll("[data-id]").forEach(e => e.classList.toggle("sel", !silent && e.dataset.id === id));
   const d = n.detail || {}, u = U();
   const rows = [];
   if (d.do)    rows.push([u.do,    `<p style="margin:0">${esc(t(d.do))}</p>`]);
@@ -367,6 +630,9 @@ function select(id, opts){
   if (d.links) rows.push([u.links, d.links.map(l => `<a class="tl" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(t(l.label))}</a>`).join("")]);
   const sub = t(n.sub);
   const head = `<h2>${esc(t(n.label))}</h2><p class="kind">${u.kind[n.type] || ""}${sub ? " · " + esc(sub) : ""}</p>`;
+  const ask = n.review ? `<div class="review"><b>${u.review}</b>${esc(t(n.review))}</div>` : "";
+  const using = n.use ? `<ul class="mat" style="margin:0 0 16px">${n.use.map(x =>
+    `<li>${x.icon ? `<img src="${esc(x.icon)}" alt="">` : "<i></i>"}<span>${esc(t(x.name))}</span><b>×${x.n || 1}</b></li>`).join("")}</ul>` : "";
   const body = rows.length
     ? `<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`
     : `<p style="color:var(--dim);margin:0">${u.none}</p>`;
@@ -378,7 +644,7 @@ function select(id, opts){
   const el = $("#detail");
   el.classList.toggle("wide", !!shots);
   // 圖排在文字前面：落地時右欄第一眼就是成品，不用先捲過一整段說明
-  el.innerHTML = head + (shots
+  el.innerHTML = head + ask + using + (shots
     ? `<div class="split"><div class="shots"><h3>${u.shot}</h3>${shots}</div><div>${body}</div></div>`
     : body);
   el.closest(".pane")?.scrollTo(0, 0);   // 換節點時右欄回到最上面
@@ -388,6 +654,7 @@ function select(id, opts){
     try { history.replaceState(null, "", "#" + guide.id); } catch (e) {}
     return;
   }
+  if (narrow.matches && $(".main").classList.contains("solo")) { $(".main").classList.remove("solo"); paintPanel(); }
   location.hash = guide.id + ":" + id;
 
   // 節點瀏覽。標題固定用中文，免得同一個路徑因為讀者語言不同而換名字。
@@ -402,10 +669,9 @@ function select(id, opts){
 const box = $("#box");
 $("#detail").addEventListener("click", e => {
   const img = e.target.closest(".shot img");
-  if (!img) return;
-  box.querySelector("img").src = img.src;
-  box.hidden = false; box.classList.add("on");
+  if (img) openBox(img.src);
 });
+function openBox(src){ box.querySelector("img").src = src; box.hidden = false; box.classList.add("on"); }
 function closeBox(){ box.classList.remove("on"); box.hidden = true; box.querySelector("img").removeAttribute("src"); }
 box.addEventListener("click", closeBox);
 addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) closeBox(); });
@@ -424,65 +690,105 @@ function track(path, title){ gcQ.push({ path, title }); gcFlush(); }
 function trackEvent(path){ gcQ.push({ path, title: path, event: true }); gcFlush(); }
 let lastTracked = null;
 
-// 選單依 collection 分組，讀者一拉開就看得到「哪一套 build 底下有哪些部位」。
-// option 的 value 一律是它在 G 裡的索引，分組只影響排列，不影響對應。
 const pick = $("#pick");
-{
-  const used = new Set();
-  const opt = i => { const o = document.createElement("option"); o.value = i; used.add(i); return o; };
-  COL.forEach(c => {
-    const idx = (c.guides || []).map(id => G.findIndex(g => g.id === id)).filter(i => i >= 0);
-    if (!idx.length) return;
-    const og = document.createElement("optgroup");
-    og.dataset.col = c.id;
-    idx.forEach(i => og.append(opt(i)));
-    pick.append(og);
-  });
-  // 沒被任何 collection 收錄的攻略照樣列出來，不要讓它從選單裡消失
-  G.forEach((g, i) => { if (!used.has(i)) pick.append(opt(i)); });
-}
-pick.hidden = G.length < 2;
-pick.addEventListener("change", async () => { guide = G[pick.value]; await draw(); });
+pick.addEventListener("change", () => { location.hash = pick.value; });
+$("#back").addEventListener("click", () => { location.hash = ""; });
 
-// 主題。mermaid 把顏色寫死進 SVG，所以換色一定要整張重畫。
+// ---- 首頁 ----
+// 一代、二代左右分開，流派是資料夾，點開才列出各部位的攻略。
+function poeOf(g){ const c = colOf[g.id]; return c ? c.poe : /POE\s*2/i.test(g.meta.game || "") ? 2 : 1; }
+const openFolders = new Set();
+function paintHome(){
+  const u = U();
+  document.documentElement.lang = u.htmlLang;
+  document.title = u.site + " · Craft Flow";
+  document.querySelectorAll("#lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+  $("#title").textContent = u.site;
+  const file = g => {
+    const d = g.nodes.find(n => n.type === "done" && n.shots && n.shots.length);
+    return `<a class="file" href="#${esc(g.id)}">${d ? `<img src="${esc(d.shots[0].src)}" alt="" loading="lazy">` : "<i></i>"}` +
+      `<span><strong>${esc(t(g.title))}</strong><small>${esc(t(g.meta.target))}</small></span></a>`;
+  };
+  const side = v => {
+    const cols = COL.filter(c => c.poe === v), loose = G.filter(g => !colOf[g.id] && poeOf(g) === v);
+    return `<section class="gen g${v}"><h2>POE ${v}</h2><p>${u["home" + v]}</p>` + cols.map(c => {
+      const gs = (c.guides || []).map(id => G.find(g => g.id === id)).filter(Boolean);
+      const vid = c.video && c.video.url && !c.video.pending
+        ? `<a class="vid" href="${esc(c.video.url)}" target="_blank" rel="noopener" data-vid="col-${esc(c.id)}"><span class="yt">▶</span>${esc(t(c.video.label))}</a>` : "";
+      return `<details class="folder" data-col="${esc(c.id)}"${openFolders.has(c.id) ? " open" : ""}><summary><strong>${esc(t(c.title))}</strong>` +
+        `<small>${esc(c.game)} · ${u.nfile(gs.length)}</small><span class="chev" aria-hidden="true">›</span></summary>` +
+        `<div class="files">${gs.map(file).join("")}${vid}</div></details>`;
+    }).join("") + (loose.length ? `<div class="files">${loose.map(file).join("")}</div>` : "") + `</section>`;
+  };
+  $("#home").innerHTML = `<div class="two">${side(1)}${side(2)}</div>`;
+}
+$("#home").addEventListener("toggle", e => {
+  if (!e.target.matches(".folder")) return;
+  openFolders[e.target.open ? "add" : "delete"](e.target.dataset.col);
+}, true);
+$("#home").addEventListener("click", e => {
+  const a = e.target.closest("a[data-vid]");
+  if (a) trackEvent("video-" + a.dataset.vid);
+});
+const atHome = () => document.body.classList.contains("at-home");
+function route(){
+  const [gid, nid] = (location.hash.slice(1) || "").split(":"), g = G.find(x => x.id === gid);
+  document.body.classList.toggle("at-home", !g);
+  $("#home").hidden = !!g;
+  if (!g) { guide = null; following = false; map.classList.remove("follow"); return paintHome(); }
+  if (g === guide) {                          // 同一份攻略裡按上一頁：跳回那個節點
+    if (nid && byId[nid] && nid !== shown) { select(nid); focusRow(rowOf(nid), true); }
+    return;
+  }
+  guide = g; following = false; map.classList.remove("follow");
+  if (colOf[g.id]) openFolders.add(colOf[g.id].id);
+  draw(nid);
+}
+addEventListener("hashchange", route);
+
+$("#copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(location.href); $("#copy").textContent = U().copied; } catch (e) {}
+  setTimeout(() => { $("#copy").textContent = U().copy; }, 1600);
+});
+function paintPanel(){
+  const on = !$(".main").classList.contains("solo");
+  $("#panel").textContent = on ? U().panelOff : U().panelOn; $("#panel").setAttribute("aria-expanded", on);
+}
+$("#panel").addEventListener("click", () => { $(".main").classList.toggle("solo"); paintPanel(); });
+
+// 主題。顏色全部走 CSS 變數，切換不用重畫。
 const THEME_KEY = "cf-theme";
 function storedTheme(){ try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; } }
 function paintThemeButtons(){
   const cur = document.documentElement.dataset.theme;
   document.querySelectorAll("#theme button").forEach(b => b.classList.toggle("on", b.dataset.theme === cur));
 }
-$("#theme").addEventListener("click", async e => {
+$("#theme").addEventListener("click", e => {
   const b = e.target.closest("button");
   if (!b || b.dataset.theme === document.documentElement.dataset.theme) return;
   document.documentElement.dataset.theme = b.dataset.theme;
   try { localStorage.setItem(THEME_KEY, b.dataset.theme); } catch (err) {}
   paintThemeButtons();
-  await draw(selectedId());
 });
 // 使用者自己選過之後就不再跟著系統跑
-matchMedia("(prefers-color-scheme:dark)").addEventListener("change", async e => {
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change", e => {
   if (storedTheme()) return;
   document.documentElement.dataset.theme = e.matches ? "dark" : "light";
   paintThemeButtons();
-  await draw(selectedId());
 });
 paintThemeButtons();
 
-$("#lang").addEventListener("click", async e => {
+$("#lang").addEventListener("click", e => {
   const b = e.target.closest("button");
   if (!b || b.dataset.lang === lang) return;
   lang = b.dataset.lang;
   try { localStorage.setItem("cf-lang", lang); } catch (err) {}
   trackEvent("lang-" + lang);   // 想知道英文版到底有沒有人看
   lastTracked = null;           // 換語言後重新記一次節點，路徑不變、只是再算一次瀏覽
-  await draw(selectedId());
+  if (atHome()) paintHome(); else draw(selectedId(), true);
 });
 
-const [gid, nid] = (location.hash.slice(1) || "").split(":");
-const idx = Math.max(0, G.findIndex(g => g.id === gid));
-pick.value = idx;
-guide = G[idx] || G[0];
-await draw(nid);
+route();
 </script>
 </body>
 </html>

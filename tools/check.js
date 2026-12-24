@@ -61,6 +61,14 @@ for (const g of window.GUIDES || []) {
       }
     }
 
+    for (const u of [n.icon && { icon: n.icon }, ...(n.use || [])].filter(Boolean)) {
+      if (u.icon && !fs.existsSync(decodeURIComponent(u.icon))) err(at + " 的圖示找不到：" + u.icon);
+    }
+    for (const k of ["pre", "suf"]) {
+      if (n.item && (n.item[k] || []).length > 3) err(at + " 的 item." + k + " 超過三條，裝備放不下");
+    }
+    if (n.review) warn(at + " 待作者確認：" + (n.review.zh || n.review));
+
     for (const m of (n.detail && n.detail.mods) || []) {
       const t = m.text;
       if (t && typeof t === "object" && t.zh !== t.en && squash(t.zh) === squash(t.en)) {
@@ -68,6 +76,10 @@ for (const g of window.GUIDES || []) {
       }
       if (m.tbc) warn(at + " 還有 TBC 沒對過：" + (t.zh || t));
     }
+  }
+
+  for (const u of (g.meta && g.meta.materials) || []) {
+    if (!fs.existsSync(decodeURIComponent(u.icon))) err(g.id + " 的材料圖示找不到：" + u.icon);
   }
 
   // 圖要收得起來：只能有一個結尾，而且必須是 done（一進站右欄顯示的就是它）
@@ -90,7 +102,7 @@ for (const g of window.GUIDES || []) {
     g.nodes.reduce((a, n) => a + (n.shots || []).length, 0) + " 張");
 }
 
-// 分類：選單和麵包屑都靠這個，寫錯了不會報錯，只會安靜地少一塊
+// 分類：首頁資料夾和麵包屑都靠這個，寫錯了不會報錯，只會安靜地少一塊
 console.log("\n分類（collections.js）");
 const inCollection = new Set();
 for (const c of window.COLLECTIONS || []) {
@@ -101,6 +113,7 @@ for (const c of window.COLLECTIONS || []) {
     if (inCollection.has(id)) err("攻略「" + id + "」被兩個分類收錄");
     inCollection.add(id);
   }
+  if (c.poe !== 1 && c.poe !== 2) err("分類「" + c.id + "」要填 poe: 1 或 2，不然首頁不知道放哪一邊");
   if (c.video && c.video.url && !/^https?:\/\//.test(c.video.url)) {
     err("分類「" + c.id + "」的影片網址不像網址：" + c.video.url);
   }
@@ -108,7 +121,7 @@ for (const c of window.COLLECTIONS || []) {
     (c.video && c.video.url ? "（有 BD 影片）" : ""));
 }
 for (const g of window.GUIDES || []) {
-  if (!inCollection.has(g.id)) warn("攻略「" + g.id + "」沒有被任何分類收錄，選單上會單獨掛在最後面");
+  if (!inCollection.has(g.id)) warn("攻略「" + g.id + "」沒有被任何分類收錄，首頁上會單獨列出來");
   const v = g.meta && g.meta.video;
   if (v && v.url && !/^https?:\/\//.test(v.url)) err(g.id + " 的影片網址不像網址：" + v.url);
   if (v && !v.url) warn(g.id + " 的製作影片還沒填，畫面上顯示「準備中」");

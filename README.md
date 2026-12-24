@@ -6,6 +6,7 @@ POE 製作攻略的流程圖站。純前端、無 build step，直接丟 GitHub 
 index.html
 collections.js      ← build 分類：哪些攻略屬於哪一套 build，以及 BD 影片
 guides/
+  wand.js           ← 0 鍵獄火師法杖（POE 2），新欄位的寫法看這份
   physweapon.js     ← 一份攻略一個檔
   glove.js
   _template.js
@@ -30,7 +31,7 @@ repo → Settings → Pages → Source 選 `main`。網址 `https://<帳號>.git
 2. 填內容（下面有 SOP）
 3. `index.html` 底部加一行 `<script src="guides/你的攻略.js"></script>`
 
-多於一份時，上方會自動出現攻略選單。網址帶 `#攻略id:節點id` 可以直接分享到某個節點，
+網址不帶 `#` 會先到首頁。帶 `#攻略id` 直接進那份攻略，帶 `#攻略id:節點id` 可以直接分享到某個節點，
 帶 `?lang=en` 可以指定語言（不帶就沿用讀者上次選的，第一次進來看瀏覽器語言）。
 
 ## 雙語
@@ -71,13 +72,19 @@ GoatCounter（無 cookie，不需要同意橫幅），儀表板在 `rxmoon.goatc
 
 每份攻略就是一組節點。節點之間用 `next` 連起來，圖會自動排版，你不用管座標。
 
+畫面是一張可以拖曳、縮放的心智圖，每一步一列，由左到右是：
+步驟卡 → 做完裝備長怎樣（`item`，沒填就用範例圖）→ 可能的結果。
+`good` / `warn` / `bad` 狀態節點不會自己佔一列，會畫成前一步右邊的結果卡，
+卡上的「接著 X →」就是它的 `next`，點了會跳過去。
+滑鼠滾輪上下捲、拖曳移動、Ctrl＋滾輪縮放。「跟著做」一次只亮一步，方向鍵可以換步驟。
+
 ### 一、先把主線列出來
 
 從頭到尾的操作步驟，全部 `type: "step"`，每個 `next` 指向下一個。這時候圖是一條直線。
 
 ### 二、標出賭點
 
-哪一步的結果是隨機的、而且會影響後面的做法？那一步改成 `type: "gamble"`，圖上會變成六角形。
+哪一步的結果是隨機的、而且會影響後面的做法？那一步改成 `type: "gamble"`，圖上會變成紫色。
 
 **一份攻略的賭點越少越好。** 如果你發現主線上有五個賭點，通常代表流程該拆成幾份獨立的攻略。
 
@@ -122,14 +129,16 @@ tooltip 小字。圖放 `assets/<攻略id>/`，路徑從 repo 根目錄寫起。
 ```js
 window.COLLECTIONS.push({
   id: "chargestack",
+  poe: 1,                             // 1 或 2，決定資料夾放在首頁哪一邊
+  game: "POE 3.29",
   title: { zh: "耐力球疊加", en: "Endurance Charge Stacker" },
   video: { url: "https://youtu.be/...", label: { zh: "BD 介紹", en: "Build overview" } },
   guides: ["physweapon", "glove"]     // 順序就是選單順序
 });
 ```
 
-畫面上會變成三件事：標題列的麵包屑「耐力球疊加 › 完整武器製作」、選單依 build 分組、
-流程圖上方的影片列。讀者因此知道自己在看的是哪一套 build 底下的哪一個部位。
+首頁左邊是 POE 1、右邊是 POE 2，每套 build 是一個資料夾，點開才列出各部位的攻略。
+進到攻略後，標題列會顯示「POE 1　耐力球疊加 › 完整武器製作」，旁邊的選單只列同一套 build 的其他部位。
 
 每份攻略自己的製作影片寫在 `guides/<id>.js` 的 `meta.video`，格式跟上面的 `video` 一樣。
 **還沒錄的就把 `url` 留空字串**，畫面會顯示灰色的「準備中」，不會變成點了會壞的連結：
@@ -152,7 +161,7 @@ video: { url: "https://youtu.be/...", label: {...}, pending: true }
 影片一律開新分頁，點擊會送一筆 `video-guide-<id>` 或 `video-col-<id>` 事件到 GoatCounter，
 可以看出到底有沒有人從攻略點去看影片。
 
-沒被任何分類收錄的攻略照樣會出現在選單最後面，只是沒有麵包屑和 BD 影片。
+沒被任何分類收錄的攻略會直接列在首頁（依 `meta.game` 判斷哪一代），只是沒有資料夾和 BD 影片。
 
 ## 改完先檢查
 
@@ -173,8 +182,12 @@ node tools/check.js
 | `type` | ✓ | `step` 操作／`gamble` 賭點／`good` `warn` `bad` 狀態／`done` 完成 |
 | `label` | ✓ | 圖上的主字，越短越好 |
 | `sub` | | 圖上的小字 |
-| `next` | | 字串陣列，或 `{to, label}` 陣列 |
+| `next` | | 字串陣列，或 `{to, label, type}` 陣列。`type` 選填，指定結果卡的顏色 |
 | `shots` | | `{src, caption}` 陣列。範例截圖，顯示在細節區右邊 |
+| `icon` | | 步驟卡上的大圖示路徑，通常只有底材和成品用 |
+| `use` | | `{icon, name, n}` 陣列，`icon` 可省略。這一步用掉的通貨，會畫在步驟卡和細節欄 |
+| `item` | | `{rarity, pre, suf}`。做完這步的裝備。`rarity` 是 `normal`／`magic`／`rare`，`pre`、`suf` 最多各三條 `{t, s}`，`s` 可填 `new` 新增、`lock` 破裂、`out` 被拆掉 |
+| `review` | | 給作者看的待確認事項，畫面上會有橘色標記。確認後刪掉整行 |
 | `detail.do` | | 做什麼 |
 | `detail.why` | | 為什麼。**這欄不要省**，它是 guide 跟流水帳的差別 |
 | `detail.mods` | | `{text, note, tbc}` 陣列。詞墜的完整字串 |
@@ -182,7 +195,9 @@ node tools/check.js
 | `detail.check` | | 檢查點陣列。狀態節點用這欄列各種結果的處理 |
 | `detail.links` | | `{label, url}` 陣列，通常放 trade 搜尋或詞綴表 |
 
-除了 `id`、`type`、`shots[].src`、`links[].url` 之外，其他欄位都吃 `{ zh, en }`。
+`meta.materials` 跟 `use` 格式一樣，會列在最左邊的總覽卡。
+
+除了 `id`、`type`、圖片路徑、`links[].url` 之外，其他欄位都吃 `{ zh, en }`。
 
 ## 常見問題
 
