@@ -50,7 +50,7 @@ window.GUIDES.push({
       zh: "起步約 2.7 div，之後每洗一次約 6c",
       en: "About 2.7 div to start, then about 6c per try"
     },
-    video: { url: "", label: { zh: "製作影片", en: "Craft video" } },
+    video: { url: "https://youtu.be/gXnbxQjXuBk", label: { zh: "製作影片", en: "Craft video" } },
     materials: [
       { icon: ic("boots"), name: { zh: "35% 跑速能量護盾鞋，三條前綴都好", en: "35% speed energy shield boots, all 3 prefixes done" }, n: 1 },
       use("exalt", "0–2"), use("side", 1), use("vial", 1), use("hide", 1), use("necro", "?"), use("rib", "?"), use("alloy", "?"), use("scrap", "?"), use("vaal", "0–1")
