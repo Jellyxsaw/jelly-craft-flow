@@ -21,7 +21,7 @@ window.COLLECTIONS.push({
     url: "https://youtu.be/JQLhDvX3CC8",
     label: { zh: "BD 介紹", en: "Build overview" }
   },
-  guides: ["wand"]
+  guides: ["wand", "boots"]
 });
 window.COLLECTIONS.push({
   id: "chargestack",
