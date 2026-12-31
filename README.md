@@ -183,7 +183,7 @@ node tools/check.js
 | `label` | ✓ | 圖上的主字，越短越好 |
 | `sub` | | 圖上的小字 |
 | `next` | | 字串陣列，或 `{to, label, type}` 陣列。`type` 選填，指定結果卡的顏色 |
-| `shots` | | `{src, caption}` 陣列。範例截圖，顯示在細節區右邊 |
+| `shots` | | `{src, caption}` 陣列，`src` 中英文圖不同時寫成 `{zh, en}`。範例截圖，顯示在細節區右邊 |
 | `icon` | | 步驟卡上的大圖示路徑，通常只有底材和成品用 |
 | `use` | | `{icon, name, n}` 陣列，`icon` 可省略。這一步用掉的通貨，會畫在步驟卡和細節欄 |
 | `item` | | `{rarity, pre, suf}`。做完這步的裝備。`rarity` 是 `normal`／`magic`／`rare`，`pre`、`suf` 最多各三條 `{t, s}`，`s` 可填 `new` 新增、`lock` 破裂、`out` 被拆掉 |

@@ -52,10 +52,10 @@ for (const g of window.GUIDES || []) {
       if (!idSet.has(to)) err(at + " 的 next 指向不存在的節點「" + to + "」");
     }
 
-    for (const s of n.shots || []) {
-      if (!fs.existsSync(decodeURIComponent(s.src))) {
-        err(at + " 的範例圖找不到：" + s.src);
-        if (/ /.test(decodeURIComponent(s.src))) {
+    for (const src of (n.shots || []).flatMap(s => typeof s.src === "string" ? [s.src] : Object.values(s.src))) {
+      if (!fs.existsSync(decodeURIComponent(src))) {
+        err(at + " 的範例圖找不到：" + src);
+        if (/ /.test(decodeURIComponent(src))) {
           console.log("    路徑有空白，要寫成 %20");
         }
       }

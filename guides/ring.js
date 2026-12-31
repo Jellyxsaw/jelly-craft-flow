@@ -330,7 +330,7 @@ window.GUIDES.push({
       id: "finish", type: "done", icon: ic("ring"),
       label: { zh: "成品", en: "Finished ring" },
       item: { rarity: "rare", pre: [O(M.rarP), O(M.mana), O(M.manaP)], suf: [L(M.storm), O({ zh: "增加 18% 找到的物品稀有度", en: "18% increased Rarity of Items found" }), O(M.cdr)] },
-      shots: [{ src: "assets/poe2-1.0-0button/ring/final.png", caption: { zh: "我的成品", en: "My finished ring" } }],
+      shots: [{ src: { zh: "assets/poe2-1.0-0button/ring/final.png", en: "assets/poe2-1.0-0button/ring/final-en.png" }, caption: { zh: "我的成品", en: "My finished ring" } }],
       detail: {
         mods: [
           { text: { zh: "+179(165-179)最大魔力", en: "+179(165-179) to maximum Mana" }, note: { zh: "前綴 T1", en: "Prefix, T1" } },

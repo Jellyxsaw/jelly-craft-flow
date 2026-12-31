@@ -377,7 +377,7 @@ function worldHtml(){
   const cover = (guide.nodes.find(n => n.type === "done" && n.shots && n.shots.length) || {}).shots;
   const fact = (k, v, c) => t(v) && t(v) !== "—" ? `<div class="${c || ""}"><h3>${u[k]}</h3><p>${esc(t(v))}</p></div>` : "";
   const root = `<section class="card root" id="root"><h2>${esc(t(guide.title))}</h2><p class="game">${esc(m.game || "")}</p>` +
-    (cover ? `<img class="hero" src="${esc(cover[0].src)}" alt="${esc(t(cover[0].caption))}">` : "") +
+    (cover ? `<img class="hero" src="${esc(t(cover[0].src))}" alt="${esc(t(cover[0].caption))}">` : "") +
     `<div class="in"><div class="vids" id="vids"></div>` +
     fact("target", m.target) +
     (m.materials ? `<div><h3>${u.mat}</h3><ul class="mat">${m.materials.map(x =>
@@ -387,7 +387,7 @@ function worldHtml(){
   return `<svg class="wires" aria-hidden="true"></svg>` + root + `<div class="rows">` + rows.map((n, i) => {
     const s = n.shots && n.shots[n.shots.length - 1];
     const mid = n.item ? slotsHtml(n.item)
-      : s ? `<div class="card thumb"><img src="${esc(s.src)}" alt="${esc(t(s.caption) || t(n.label))}" loading="lazy"></div>` : "";
+      : s ? `<div class="card thumb"><img src="${esc(t(s.src))}" alt="${esc(t(s.caption) || t(n.label))}" loading="lazy"></div>` : "";
     const outs = outsHtml(n, i, rows);
     return `<div class="row" data-row="${n.id}"><div class="card stepc k-${n.type}" role="button" tabindex="0" data-id="${n.id}">` +
       (n.review ? `<span class="rv">${u.review}</span>` : "") +
@@ -640,7 +640,7 @@ function select(id, opts){
     : `<p style="color:var(--dim);margin:0">${u.none}</p>`;
   const shots = (n.shots || []).map(s => {
     const cap = t(s.caption);
-    return `<figure class="shot"><img src="${esc(s.src)}" alt="${esc(cap || t(n.label))}" loading="lazy">` +
+    return `<figure class="shot"><img src="${esc(t(s.src))}" alt="${esc(cap || t(n.label))}" loading="lazy">` +
            (cap ? `<figcaption>${esc(cap)}</figcaption>` : "") + `</figure>`;
   }).join("");
   const el = $("#detail");
@@ -708,7 +708,7 @@ function paintHome(){
   $("#title").textContent = u.site;
   const file = g => {
     const d = g.nodes.find(n => n.type === "done" && n.shots && n.shots.length);
-    return `<a class="file" href="#${esc(g.id)}">${d ? `<img src="${esc(d.shots[0].src)}" alt="" loading="lazy">` : "<i></i>"}` +
+    return `<a class="file" href="#${esc(g.id)}">${d ? `<img src="${esc(t(d.shots[0].src))}" alt="" loading="lazy">` : "<i></i>"}` +
       `<span><strong>${esc(t(g.title))}</strong><small>${esc(t(g.meta.target))}</small></span></a>`;
   };
   const side = v => {
