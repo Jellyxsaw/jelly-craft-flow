@@ -58,7 +58,7 @@ window.GUIDES.push({
       zh: "看運氣，貴在削切（6.9 div）、抹除（8.1 div）和光明之兆（23.5 div）",
       en: "Depends on luck. The expensive parts are Whittling (6.9 div), Dextral Erasure (8.1 div) and Omen of Light (23.5 div)"
     },
-    video: { url: "", label: { zh: "製作影片", en: "Craft video" } },
+    video: { url: "https://youtu.be/8GjNAabIoVU", label: { zh: "製作影片", en: "Craft video" } },
     materials: [
       { icon: ic("ring"), name: { zh: "憶念之戒，物品等級 75 以上", en: "Mnemonic Ring, item level 75+" }, n: "?" },
       use("vial", "?"), use("annul", "?"), use("chaos", "?"), use("neural", "?"), use("cat", "?"), use("sin", "?"), use("pex", "?"), use("great", "0–?"), use("dex", "?"), use("ex", "?"), use("cryst", 1), use("ess", 1),
